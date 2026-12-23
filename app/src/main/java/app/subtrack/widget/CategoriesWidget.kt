@@ -1,6 +1,9 @@
 package app.subtrack.widget
 
 import android.content.Context
+import android.graphics.Paint
+import android.graphics.Typeface
+import android.util.TypedValue
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -29,6 +32,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import app.subtrack.R
+import kotlin.math.ceil
 
 /**
  * «Категории» (design E): a ranking of the month's top categories (icon, name, bar, amount) on a card; the cat lies on
@@ -66,21 +70,37 @@ private fun CategoriesContent(context: Context, data: SpendSnapshot, look: Widge
     }
 }
 
-/** One ranking row. [twoLine] puts the bar under name + amount (narrow cards). */
+/** The shortest bar still worth showing beside the name. */
+private val MIN_INLINE_BAR = 40.dp
+
+/** Real width of a 13sp row text (font scale included): names and amounts are sized first, the bar gets the rest. */
+private fun rowTextWidth(context: Context, text: String, bold: Boolean): Dp {
+    val dm = context.resources.displayMetrics
+    val paint = Paint().apply {
+        textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 13f, dm)
+        typeface = if (bold) Typeface.create("sans-serif", Typeface.BOLD) else Typeface.create("sans-serif-medium", Typeface.NORMAL)
+    }
+    return (ceil(paint.measureText(text) / dm.density) + 2f).dp
+}
+
+/**
+ * One ranking row. [twoLine] puts the bar under name + amount (no room for it beside the name); [stacked] also moves
+ * the amount down to the bar's line (no room for name + amount on one line). Both are the same for every row.
+ */
 @Composable
 private fun RankRow(
     row: SpendCatRow, rank: Int, top: Float, p: WidgetPalette, cardInner: Dp,
-    nameW: Dp, amtW: Dp, twoLine: Boolean, modifier: GlanceModifier,
+    badge: Dp, nameW: Dp, amtW: Dp, barW: Dp, twoLine: Boolean, stacked: Boolean, modifier: GlanceModifier,
 ) {
-    val badge = if (twoLine) 24.dp else 26.dp
     val frac = if (top > 0f) (row.share / top).coerceIn(0.04f, 1f) else 0f
     val fill = p.accentFor(rank).first
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        CategoryBadge(row.category, p, badge, rank)
-        Spacer(GlanceModifier.width(8.dp))
+        if (badge > 0.dp) {
+            CategoryBadge(row.category, p, badge, rank)
+            Spacer(GlanceModifier.width(8.dp))
+        }
         if (twoLine) {
-            val avail = cardInner - badge - 8.dp
-            val stacked = roughWidth(row.name, 13) + roughWidth(row.amount, 13) + 10.dp > avail
+            val avail = if (badge > 0.dp) cardInner - badge - 8.dp else cardInner
             Column(modifier = GlanceModifier.defaultWeight(), verticalAlignment = Alignment.CenterVertically) {
                 if (!stacked) {
                     Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -91,16 +111,17 @@ private fun RankRow(
                     Spacer(GlanceModifier.height(4.dp))
                     ShareBar(frac, avail, 6.dp, fill, p.bg)
                 } else {
-                    // Not enough width for name + amount on one line: name above, amount + bar below.
+                    // Not enough width for name + amount on one line: name above, bar + amount below.
                     Text(text = row.name, maxLines = 1, style = textStyle(p.onCard, 13, FontWeight.Medium))
-                    Spacer(GlanceModifier.height(2.dp))
-                    val amtW = roughWidth(row.amount, 13) + 4.dp
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(modifier = GlanceModifier.width(amtW)) {
-                            Text(text = row.amount, maxLines = 1, style = textStyle(p.onCard, 13, FontWeight.Bold))
+                    Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Box(modifier = GlanceModifier.defaultWeight()) {
+                            val w = avail - amtW - 6.dp
+                            if (w >= 16.dp) ShareBar(frac, w, 6.dp, fill, p.bg)
                         }
                         Spacer(GlanceModifier.width(6.dp))
-                        ShareBar(frac, (avail - amtW - 6.dp).coerceAtLeast(16.dp), 6.dp, fill, p.bg)
+                        Box(modifier = GlanceModifier.width(amtW), contentAlignment = Alignment.CenterEnd) {
+                            Text(text = row.amount, maxLines = 1, style = textStyle(p.onCard, 13, FontWeight.Bold))
+                        }
                     }
                 }
             }
@@ -110,7 +131,7 @@ private fun RankRow(
             }
             Spacer(GlanceModifier.width(8.dp))
             Box(modifier = GlanceModifier.defaultWeight()) {
-                ShareBar(frac, cardInner - badge - nameW - amtW - 24.dp, 8.dp, fill, p.bg)
+                ShareBar(frac, barW, 8.dp, fill, p.bg)
             }
             Spacer(GlanceModifier.width(8.dp))
             Box(modifier = GlanceModifier.width(amtW), contentAlignment = Alignment.CenterEnd) {
@@ -121,18 +142,27 @@ private fun RankRow(
 }
 
 @Composable
-private fun RankCard(data: SpendSnapshot, p: WidgetPalette, rows: Int, cardInner: Dp, modifier: GlanceModifier) {
-    val twoLine = cardInner < 230.dp
+private fun RankCard(context: Context, data: SpendSnapshot, p: WidgetPalette, rows: Int, cardInner: Dp, modifier: GlanceModifier) {
+    val narrow = cardInner < 230.dp
     val cats = data.categories.take(rows)
     val top = cats.maxOfOrNull { it.share } ?: 0f
-    val amtW = (cats.maxOfOrNull { roughWidth(it.amount, 13) } ?: 40.dp) + 6.dp
-    val nameW = ((cats.maxOfOrNull { roughWidth(it.name, 13) } ?: 60.dp) + 2.dp).coerceAtMost(cardInner * 0.3f).coerceAtLeast(40.dp)
+    val amtW = cats.maxOfOrNull { rowTextWidth(context, it.amount, bold = true) } ?: 40.dp
+    val nameW = cats.maxOfOrNull { rowTextWidth(context, it.name, bold = false) } ?: 60.dp
+    // Very narrow cards: the icon gives way so that no amount is ever cut.
+    val badge = when {
+        !narrow -> 26.dp
+        amtW <= cardInner - 32.dp -> 24.dp
+        else -> 0.dp
+    }
+    val barW = cardInner - badge - nameW - amtW - 24.dp
+    val twoLine = narrow || barW < MIN_INLINE_BAR
+    val stacked = nameW + amtW + 6.dp > cardInner - (if (badge > 0.dp) badge + 8.dp else 0.dp)
     Column(
         modifier = modifier.fillMaxWidth().background(p.card).cornerRadius(20.dp).padding(horizontal = 14.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         cats.forEachIndexed { i, c ->
-            RankRow(c, i, top, p, cardInner, nameW, amtW, twoLine, GlanceModifier.defaultWeight())
+            RankRow(c, i, top, p, cardInner, badge, nameW, amtW, barW, twoLine, stacked, GlanceModifier.defaultWeight())
         }
     }
 }
@@ -180,7 +210,7 @@ private fun CategoriesRanking(context: Context, data: SpendSnapshot, look: Widge
             }
         }
         Spacer(GlanceModifier.height(4.dp))
-        RankCard(data, p, rows, cardInner, GlanceModifier.defaultWeight())
+        RankCard(context, data, p, rows, cardInner, GlanceModifier.defaultWeight())
     }
 }
 
@@ -223,7 +253,7 @@ private fun CategoriesShort(context: Context, data: SpendSnapshot, look: WidgetL
         }
         if (wide) {
             Spacer(GlanceModifier.width(12.dp))
-            RankCard(data, p, 2.coerceAtMost(data.categories.size), inner - leftW - 12.dp - 28.dp, GlanceModifier.defaultWeight().fillMaxHeight())
+            RankCard(context, data, p, 2.coerceAtMost(data.categories.size), inner - leftW - 12.dp - 28.dp, GlanceModifier.defaultWeight().fillMaxHeight())
         }
     }
 }

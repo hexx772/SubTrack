@@ -14,9 +14,9 @@
 <ImageView android:layout_width="14dp" android:layout_height="14dp" android:tint="@color/wpv_on_primary" android:contentDescription="@null" android:scaleType="fitCenter" android:layout_gravity="center" android:src="@drawable/widget_ic_cat_cart"/>
 </FrameLayout>
 <FrameLayout android:layout_width="8dp" android:layout_height="1dp"/>
-<TextView android:layout_width="60dp" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:text="@string/widget_pv_cat1" android:textColor="@color/wpv_on_surface" android:textSize="12sp"/>
+<TextView android:layout_width="112dp" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:text="@string/widget_pv_cat1" android:textColor="@color/wpv_on_surface" android:textSize="12sp"/>
 <FrameLayout android:layout_width="0dp" android:layout_height="8dp" android:layout_weight="1" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:background="@drawable/widget_pv_bar_track">
-<FrameLayout android:layout_width="100dp" android:layout_height="8dp" android:background="@drawable/widget_pv_bar_primary"/>
+<FrameLayout android:layout_width="48dp" android:layout_height="8dp" android:background="@drawable/widget_pv_bar_primary"/>
 </FrameLayout>
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:maxLines="1" android:text="@string/widget_pv_cat1_amount" android:textColor="@color/wpv_on_surface" android:textSize="12sp"/>
 </LinearLayout>
@@ -25,9 +25,9 @@
 <ImageView android:layout_width="14dp" android:layout_height="14dp" android:tint="@color/wpv_on_secondary" android:contentDescription="@null" android:scaleType="fitCenter" android:layout_gravity="center" android:src="@drawable/widget_ic_cat_cafe"/>
 </FrameLayout>
 <FrameLayout android:layout_width="8dp" android:layout_height="1dp"/>
-<TextView android:layout_width="60dp" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:text="@string/widget_pv_cat2" android:textColor="@color/wpv_on_surface" android:textSize="12sp"/>
+<TextView android:layout_width="112dp" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:text="@string/widget_pv_cat2" android:textColor="@color/wpv_on_surface" android:textSize="12sp"/>
 <FrameLayout android:layout_width="0dp" android:layout_height="8dp" android:layout_weight="1" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:background="@drawable/widget_pv_bar_track">
-<FrameLayout android:layout_width="50dp" android:layout_height="8dp" android:background="@drawable/widget_pv_bar_secondary"/>
+<FrameLayout android:layout_width="24dp" android:layout_height="8dp" android:background="@drawable/widget_pv_bar_secondary"/>
 </FrameLayout>
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:maxLines="1" android:text="@string/widget_pv_cat2_amount" android:textColor="@color/wpv_on_surface" android:textSize="12sp"/>
 </LinearLayout>
@@ -36,9 +36,9 @@
 <ImageView android:layout_width="14dp" android:layout_height="14dp" android:tint="@color/wpv_on_tertiary" android:contentDescription="@null" android:scaleType="fitCenter" android:layout_gravity="center" android:src="@drawable/widget_ic_cat_other"/>
 </FrameLayout>
 <FrameLayout android:layout_width="8dp" android:layout_height="1dp"/>
-<TextView android:layout_width="60dp" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:text="@string/widget_pv_cat3" android:textColor="@color/wpv_on_surface" android:textSize="12sp"/>
+<TextView android:layout_width="112dp" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:text="@string/widget_pv_cat3" android:textColor="@color/wpv_on_surface" android:textSize="12sp"/>
 <FrameLayout android:layout_width="0dp" android:layout_height="8dp" android:layout_weight="1" android:layout_marginStart="8dp" android:layout_marginEnd="8dp" android:background="@drawable/widget_pv_bar_track">
-<FrameLayout android:layout_width="30dp" android:layout_height="8dp" android:background="@drawable/widget_pv_bar_tertiary"/>
+<FrameLayout android:layout_width="14dp" android:layout_height="8dp" android:background="@drawable/widget_pv_bar_tertiary"/>
 </FrameLayout>
 <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:maxLines="1" android:text="@string/widget_pv_cat3_amount" android:textColor="@color/wpv_on_surface" android:textSize="12sp"/>
 </LinearLayout>
