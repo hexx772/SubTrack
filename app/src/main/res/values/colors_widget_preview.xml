@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Widget picker preview palette: Material 3 roles (fallback scheme). Dynamic on Android 12+, see values-v31. -->
+    <dimen name="wpv_radius">24dp</dimen>
+    <color name="wpv_container">#E4DFFF</color>
+    <color name="wpv_on_container">#170A6B</color>
+    <color name="wpv_primary">#5B4BDB</color>
+    <color name="wpv_on_primary">#FFFFFF</color>
+    <color name="wpv_secondary">#5F5C71</color>
+    <color name="wpv_on_secondary">#FFFFFF</color>
+    <color name="wpv_sec_container">#E4DFF9</color>
+    <color name="wpv_on_sec_container">#1B192C</color>
+    <color name="wpv_tertiary">#7B4E7F</color>
+    <color name="wpv_on_tertiary">#FFFFFF</color>
+    <color name="wpv_tert_container">#FFD6FC</color>
+    <color name="wpv_on_tert_container">#2F0833</color>
+    <color name="wpv_error">#BA1A1A</color>
+    <color name="wpv_err_container">#FFDAD6</color>
+    <color name="wpv_on_err_container">#410002</color>
+    <color name="wpv_surface">#FCF8FF</color>
+    <color name="wpv_surface_variant">#E5E0EC</color>
+    <color name="wpv_on_surface">#1C1B20</color>
+    <color name="wpv_on_surface_variant">#47454F</color>
+    <color name="wpv_outline">#78757F</color>
+</resources>

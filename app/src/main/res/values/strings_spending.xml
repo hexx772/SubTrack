@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spend_nav">Spending</string>
+    <string name="spend_title">Spending</string>
+    <string name="spend_back">Back</string>
+
+    <string name="spend_spent_in">Spent in %1$s</string>
+    <string name="spend_received_in">Received in %1$s</string>
+    <string name="spend_expenses">Expenses</string>
+    <string name="spend_income">Income</string>
+    <string name="spend_all">All</string>
+    <string name="spend_balance">Balance</string>
+    <string name="spend_categories">Categories</string>
+    <string name="spend_by_day">By day</string>
+    <string name="spend_others">Others</string>
+    <string name="spend_prev_month">Previous month</string>
+    <string name="spend_next_month">Next month</string>
+    <plurals name="spend_tx_count">
+        <item quantity="one">%d transaction</item>
+        <item quantity="other">%d transactions</item>
+    </plurals>
+    <string name="spend_unconvertible">No exchange rate for %1$s, not included in totals</string>
+
+    <string name="spend_add">Add</string>
+    <string name="spend_add_expense">Expense</string>
+    <string name="spend_add_income">Income</string>
+    <string name="spend_search">Search</string>
+    <string name="spend_search_hint">Merchant, note…</string>
+    <string name="spend_search_close">Close search</string>
+    <string name="spend_search_clear">Clear</string>
+    <string name="spend_no_results_title">Nothing found</string>
+    <string name="spend_no_results_message">Try another merchant name or note.</string>
+
+    <string name="spend_empty_title">No transactions yet</string>
+    <string name="spend_empty_message">SubTrack records card purchases and incoming payments automatically from bank notifications. You can also add them by hand.</string>
+    <string name="spend_empty_month_title">Nothing in this month</string>
+    <string name="spend_empty_month_message">No transactions were recorded for this period.</string>
+    <string name="spend_access_off_title">Turn on automatic tracking</string>
+    <string name="spend_access_off_message">Allow notification access so SubTrack can read bank notifications and record spending automatically. Text never leaves your device.</string>
+    <string name="spend_access_open">Open access settings</string>
+    <string name="spend_tracking_off_message">Automatic recording is switched off. Turn it on in Settings, or add transactions by hand.</string>
+    <string name="spend_add_manual">Add manually</string>
+
+    <string name="spend_day_today">Today</string>
+    <string name="spend_day_yesterday">Yesterday</string>
+    <string name="spend_row_subtitle">%1$s · %2$s</string>
+    <string name="spend_approx">≈ %1$s</string>
+
+    <string name="spend_new_expense">New expense</string>
+    <string name="spend_new_income">New income</string>
+    <string name="spend_transaction">Transaction</string>
+    <string name="spend_edit_title">Edit transaction</string>
+    <string name="spend_edit">Edit</string>
+    <string name="spend_amount">Amount</string>
+    <string name="spend_currency">Currency</string>
+    <string name="spend_merchant">Merchant or recipient</string>
+    <string name="spend_merchant_income">Source</string>
+    <string name="spend_category">Category</string>
+    <string name="spend_date">Date</string>
+    <string name="spend_time">Time</string>
+    <string name="spend_note">Note</string>
+    <string name="spend_save">Save</string>
+    <string name="spend_cancel">Cancel</string>
+    <string name="spend_ok">OK</string>
+    <string name="spend_delete">Delete</string>
+    <string name="spend_delete_title">Delete transaction?</string>
+    <string name="spend_delete_message">This cannot be undone.</string>
+    <string name="spend_invalid_amount">Enter an amount greater than zero</string>
+    <string name="spend_not_found">Transaction not found</string>
+    <string name="spend_source_label">Recorded</string>
+    <string name="spend_source_notification">From notification · %1$s</string>
+    <string name="spend_source_notification_plain">From notification</string>
+    <string name="spend_source_manual">Manually</string>
+    <string name="spend_source_shared">From shared text</string>
+    <string name="spend_linked_subscription">Linked subscription</string>
+
+    <string name="spend_settings_section">Spending</string>
+    <string name="spend_settings_intro">SubTrack can record every card expense and incoming payment from your bank notifications. Everything stays on this device.</string>
+    <string name="spend_settings_auto">Record automatically</string>
+    <string name="spend_settings_auto_hint">Add transactions from bank notifications</string>
+    <string name="spend_settings_expenses">Track expenses</string>
+    <string name="spend_settings_expenses_hint">Purchases, payments, outgoing transfers</string>
+    <string name="spend_settings_income">Track income</string>
+    <string name="spend_settings_income_hint">Salary, incoming transfers, cashback, refunds</string>
+    <string name="spend_settings_access">Notification access</string>
+    <string name="spend_settings_access_granted">Allowed</string>
+    <string name="spend_settings_access_missing">Not allowed. Tap to open system settings</string>
+
+    <string name="spend_stats_subscriptions">Subscriptions</string>
+    <string name="spend_stats_spending">Spending</string>
+    <string name="spend_stats_trend">Last 6 months</string>
+    <string name="spend_stats_by_category">By category</string>
+    <string name="spend_stats_top_merchants">Top merchants</string>
+    <string name="spend_stats_this_month">This month</string>
+    <string name="spend_stats_empty_title">No spending yet</string>
+    <string name="spend_stats_empty_message">Statistics will appear once transactions are recorded.</string>
+
+    <string name="spend_home_title">Spending this month</string>
+    <string name="spend_home_more">Details</string>
+    <string name="spend_home_up">%1$s more than last month</string>
+    <string name="spend_home_down">%1$s less than last month</string>
+    <string name="spend_home_same">Same as last month</string>
+    <string name="spend_home_first">First month of tracking</string>
+    <string name="spend_home_recent">Recent</string>
+    <string name="spend_home_empty">No transactions this month yet</string>
+
+    <string name="spend_cat_groceries">Groceries</string>
+    <string name="spend_cat_cafes">Cafes &amp; restaurants</string>
+    <string name="spend_cat_transport">Transport</string>
+    <string name="spend_cat_taxi">Taxi</string>
+    <string name="spend_cat_fuel">Fuel</string>
+    <string name="spend_cat_shopping">Shopping</string>
+    <string name="spend_cat_marketplaces">Marketplaces</string>
+    <string name="spend_cat_health">Health</string>
+    <string name="spend_cat_beauty">Beauty</string>
+    <string name="spend_cat_entertainment">Entertainment</string>
+    <string name="spend_cat_subscriptions">Subscriptions</string>
+    <string name="spend_cat_mobile_internet">Mobile &amp; internet</string>
+    <string name="spend_cat_utilities">Utilities</string>
+    <string name="spend_cat_travel">Travel</string>
+    <string name="spend_cat_education">Education</string>
+    <string name="spend_cat_pets">Pets</string>
+    <string name="spend_cat_home">Home</string>
+    <string name="spend_cat_gifts">Gifts</string>
+    <string name="spend_cat_transfers">Transfers</string>
+    <string name="spend_cat_cash">Cash</string>
+    <string name="spend_cat_fees">Fees</string>
+    <string name="spend_cat_other">Other</string>
+    <string name="spend_cat_salary">Salary</string>
+    <string name="spend_cat_income_transfer">Incoming transfer</string>
+    <string name="spend_cat_cashback">Cashback</string>
+    <string name="spend_cat_refund">Refund</string>
+    <string name="spend_cat_income_other">Other income</string>
+
+    <!-- v3: operations without an amount -->
+    <string name="spend_no_amount">Amount not set</string>
+    <string name="spend_fill_amount">Set amount</string>
+    <string name="spend_fill_amount_title">Enter the amount</string>
+    <plurals name="spend_needs_amount_banner">
+        <item quantity="one">%d operation without an amount — clarify</item>
+        <item quantity="other">%d operations without an amount — clarify</item>
+    </plurals>
+    <string name="spend_needs_amount_more">and %d more</string>
+
+    <!-- v4: promo filter, learned rules -->
+    <string name="spend_by_rule">by rule</string>
+    <string name="spend_not_operation">This is not an operation</string>
+    <string name="spend_not_operation_done">Done. Similar notifications will no longer be recorded.</string>
+    <string name="spend_remember_for">Remember for “%1$s”</string>
+    <string name="spend_remember_hint">Next time this purchase will be recorded with this amount automatically.</string>
+    <string name="spend_remembered">Remembered: %1$s — %2$s</string>
+    <plurals name="spend_filled_more">
+        <item quantity="one">Filled in %d more operation</item>
+        <item quantity="other">Filled in %d more operations</item>
+    </plurals>
+    <string name="rules_amounts_title">Remembered amounts</string>
+    <string name="rules_amounts_hint">Purchases whose notification has no amount are recorded with the amount you saved</string>
+    <string name="rules_amounts_empty">Nothing remembered yet. When you fill in the amount of a purchase, switch on “Remember” to have it recorded automatically next time.</string>
+    <plurals name="rules_uses">
+        <item quantity="one">used %d time</item>
+        <item quantity="other">used %d times</item>
+    </plurals>
+    <string name="rules_delete_title">Delete rule?</string>
+    <string name="rules_delete_amount_message">“%1$s” will be asked for an amount again.</string>
+    <string name="rules_ignored_title">Ignored notifications</string>
+    <string name="rules_ignored_hint">Notifications you marked as “not an operation”</string>
+    <string name="rules_ignored_empty">Nothing ignored. Long-press a recorded operation and choose “This is not an operation” to teach SubTrack.</string>
+    <string name="rules_ignored_unnamed">Notification</string>
+</resources>

@@ -1,0 +1,33 @@
+# Gradle / Kotlin
+.gradle/
+.kotlin/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Android
+/local.properties
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+/dist/
+
+# Signing
+*.keystore
+*.jks
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Logs / OS
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Note: app/schemas/ (Room schema exports) is intentionally tracked.

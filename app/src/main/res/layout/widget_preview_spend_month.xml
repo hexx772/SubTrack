@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_pv_bg_tonal" android:orientation="vertical" android:padding="12dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="bottom" android:orientation="horizontal">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:maxLines="1" android:text="@string/widget_pv_spent_for" android:textColor="@color/wpv_on_container" android:textSize="13sp"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:maxLines="1" android:text="@string/widget_pv_spend_total" android:textColor="@color/wpv_on_container" android:textSize="22sp"/>
+<FrameLayout android:layout_width="6dp" android:layout_height="1dp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:background="@drawable/widget_pv_chip_err" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:text="@string/widget_pv_delta_chip" android:textColor="@color/wpv_on_err_container" android:textSize="11sp"/>
+</LinearLayout>
+</LinearLayout>
+<ImageView android:layout_width="62dp" android:layout_height="35dp" android:contentDescription="@null" android:scaleType="fitCenter" android:src="@drawable/widget_cat_loaf_ginger"/>
+</LinearLayout>
+<FrameLayout android:layout_width="1dp" android:layout_height="4dp"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:padding="12dp" android:background="@drawable/widget_pv_card_surface" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+<FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:layout_gravity="center" android:text="Пн" android:textColor="@color/wpv_on_surface_variant" android:textSize="10sp"/>
+</FrameLayout>
+<FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:layout_gravity="center" android:text="Вт" android:textColor="@color/wpv_on_surface_variant" android:textSize="10sp"/>
+</FrameLayout>
+<FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:layout_gravity="center" android:text="Ср" android:textColor="@color/wpv_on_surface_variant" android:textSize="10sp"/>
+</FrameLayout>
+<FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:layout_gravity="center" android:text="Чт" android:textColor="@color/wpv_on_surface_variant" android:textSize="10sp"/>
+</FrameLayout>
+<FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:layout_gravity="center" android:text="Пт" android:textColor="@color/wpv_on_surface_variant" android:textSize="10sp"/>
+</FrameLayout>
+<FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:layout_gravity="center" android:text="Сб" android:textColor="@color/wpv_on_surface_variant" android:textSize="10sp"/>
+</FrameLayout>
+<FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:layout_gravity="center" android:text="Вс" android:textColor="@color/wpv_on_surface_variant" android:textSize="10sp"/>
+</FrameLayout>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:gravity="center_vertical" android:layout_weight="1" android:orientation="horizontal">
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.32" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.56" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.12" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.78" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.56" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.32" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.32" android:background="@drawable/widget_pv_cell"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:gravity="center_vertical" android:layout_weight="1" android:orientation="horizontal">
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.56" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.78" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.32" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="1" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.56" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.32" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.12" android:background="@drawable/widget_pv_cell"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:gravity="center_vertical" android:layout_weight="1" android:orientation="horizontal">
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.32" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.56" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.56" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.78" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="1" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.56" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.32" android:background="@drawable/widget_pv_cell"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:gravity="center_vertical" android:layout_weight="1" android:orientation="horizontal">
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.78" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="0.56" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:alpha="1" android:background="@drawable/widget_pv_cell"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_pv_cell_today" android:padding="2dp">
+<FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:alpha="0.78" android:background="@drawable/widget_pv_cell"/>
+</FrameLayout>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_pv_cell_empty"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_pv_cell_empty"/>
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/widget_pv_cell_empty"/>
+</LinearLayout>
+<FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:text="@string/widget_heat_today" android:textColor="@color/wpv_on_surface_variant" android:textSize="10sp"/>
+</LinearLayout>
+</LinearLayout>

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Currency picker -->
+    <string name="currency_title">Выбор валюты</string>
+    <string name="currency_search">Поиск по коду, названию или символу</string>
+    <string name="currency_clear">Очистить поиск</string>
+    <string name="currency_popular">Популярные</string>
+    <string name="currency_all">Все валюты</string>
+    <string name="currency_none">Валюты не найдены</string>
+    <string name="currency_selected">Выбрано</string>
+
+    <!-- Edit subscription -->
+    <string name="edit_title_new">Новая подписка</string>
+    <string name="edit_title_edit">Редактирование подписки</string>
+    <string name="edit_save">Сохранить</string>
+    <string name="edit_close">Закрыть</string>
+    <string name="edit_clear">Очистить</string>
+    <string name="edit_ok">ОК</string>
+    <string name="edit_cancel">Отмена</string>
+    <string name="edit_picker_title">Выберите сервис</string>
+    <string name="edit_picker_search">Поиск сервисов</string>
+    <string name="edit_picker_all">Все</string>
+    <string name="edit_picker_custom">Своя подписка</string>
+    <string name="edit_picker_custom_hint">Укажите любое название, цену и период оплаты</string>
+    <string name="edit_picker_empty">Подходящих сервисов нет. Создайте свою подписку.</string>
+    <string name="edit_preview_placeholder">Название подписки</string>
+    <string name="edit_name">Название</string>
+    <string name="edit_price">Цена</string>
+    <string name="edit_error_name">Введите название</string>
+    <string name="edit_error_price">Введите цену больше нуля</string>
+    <string name="edit_approx_in_base">≈ %1$s в основной валюте</string>
+    <string name="edit_rate_unavailable">Нет курса для %1$s</string>
+    <string name="edit_section_cycle">Период оплаты</string>
+    <string name="edit_cycle_weekly">Неделя</string>
+    <string name="edit_cycle_monthly">Месяц</string>
+    <string name="edit_cycle_yearly">Год</string>
+    <string name="edit_cycle_custom">Свой</string>
+    <string name="edit_every">Каждые</string>
+    <string name="edit_decrease">Уменьшить</string>
+    <string name="edit_increase">Увеличить</string>
+    <string name="edit_first_payment">Дата первого платежа</string>
+    <string name="edit_next_payment">Следующий платёж: %1$s</string>
+    <string name="edit_section_category">Категория</string>
+    <string name="edit_section_color">Цвет</string>
+    <string name="edit_color_selected">Выбранный цвет</string>
+    <string name="edit_trial">Пробный период</string>
+    <string name="edit_trial_hint">Первое списание произойдёт после окончания пробного периода</string>
+    <string name="edit_trial_end">Пробный период до</string>
+    <string name="edit_reminder">Напоминание</string>
+    <string name="edit_reminder_none">Без напоминания</string>
+    <string name="edit_reminder_same_day">В день платежа</string>
+    <string name="edit_payment_method">Способ оплаты</string>
+    <string name="edit_website">Сайт</string>
+    <string name="edit_notes">Заметки</string>
+    <string name="edit_discard_title">Отменить изменения?</string>
+    <string name="edit_discard_message">Несохранённые изменения будут потеряны.</string>
+    <string name="edit_discard">Отменить</string>
+    <string name="edit_keep_editing">Продолжить</string>
+    <string name="edit_reminder_week_before">За неделю</string>
+    <plurals name="edit_reminder_days_before">
+        <item quantity="one">За %d день</item>
+        <item quantity="few">За %d дня</item>
+        <item quantity="many">За %d дней</item>
+        <item quantity="other">За %d дня</item>
+    </plurals>
+    <plurals name="edit_unit_days" tools:ignore="ImpliedQuantity">
+        <item quantity="one">день</item>
+        <item quantity="few">дня</item>
+        <item quantity="many">дней</item>
+        <item quantity="other">дня</item>
+    </plurals>
+    <plurals name="edit_unit_weeks" tools:ignore="ImpliedQuantity">
+        <item quantity="one">неделя</item>
+        <item quantity="few">недели</item>
+        <item quantity="many">недель</item>
+        <item quantity="other">недели</item>
+    </plurals>
+    <plurals name="edit_unit_months" tools:ignore="ImpliedQuantity">
+        <item quantity="one">месяц</item>
+        <item quantity="few">месяца</item>
+        <item quantity="many">месяцев</item>
+        <item quantity="other">месяца</item>
+    </plurals>
+    <plurals name="edit_unit_years" tools:ignore="ImpliedQuantity">
+        <item quantity="one">год</item>
+        <item quantity="few">года</item>
+        <item quantity="many">лет</item>
+        <item quantity="other">года</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_section_currency">Валюта</string>
+    <string name="settings_base_currency">Основная валюта</string>
+    <string name="settings_rates">Курсы валют</string>
+    <string name="settings_rates_bundled">Встроенные офлайн-курсы</string>
+    <string name="settings_rates_updated">Обновлено %1$s</string>
+    <string name="settings_rates_update">Обновить</string>
+    <string name="settings_rates_ok">Курсы валют обновлены</string>
+    <string name="settings_rates_failed">Не удалось обновить курсы. Проверьте подключение.</string>
+    <string name="settings_section_appearance">Оформление</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_system">Системная</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_dynamic_color">Динамические цвета</string>
+    <string name="settings_dynamic_color_hint">Использовать цвета обоев</string>
+    <string name="settings_section_reminders">Напоминания</string>
+    <string name="settings_reminders">Напоминания о платежах</string>
+    <string name="settings_reminders_hint">Уведомлять до продления подписки</string>
+    <string name="settings_default_reminder">Напоминание по умолчанию</string>
+    <string name="settings_post_permission">Разрешить уведомления</string>
+    <string name="settings_post_permission_hint">Нужно, чтобы показывать напоминания о платежах</string>
+    <string name="settings_allow">Разрешить</string>
+    <string name="settings_section_detection">Автоопределение</string>
+    <string name="settings_detection_intro">SubTrack может находить подписки по уведомлениям о платежах вашего банка или Google Play. Текст обрабатывается только на устройстве.</string>
+    <string name="settings_read_notifications">Читать уведомления о платежах</string>
+    <string name="settings_access_granted">Доступ к уведомлениям предоставлен</string>
+    <string name="settings_access_paused">Доступ предоставлен, определение выключено</string>
+    <string name="settings_access_missing">Доступа к уведомлениям нет. Включите, чтобы открыть системные настройки.</string>
+    <string name="settings_scan_apps">Сканировать установленные приложения</string>
+    <string name="settings_scan_apps_hint">Найти приложения с подписками на этом телефоне</string>
+    <string name="settings_scan">Сканировать</string>
+    <string name="settings_scan_none">Новых приложений с подписками не найдено</string>
+    <string name="settings_scan_failed">Не удалось выполнить сканирование</string>
+    <plurals name="settings_scan_found">
+        <item quantity="one">Найдено %d новое предложение</item>
+        <item quantity="few">Найдено %d новых предложения</item>
+        <item quantity="many">Найдено %d новых предложений</item>
+        <item quantity="other">Найдено %d нового предложения</item>
+    </plurals>
+    <string name="settings_share_receipt">Поделитесь чеком</string>
+    <string name="settings_share_receipt_hint">Отправьте в SubTrack текст чека, SMS или сообщения банка из любого приложения, и он будет распознан.</string>
+    <string name="settings_detected">Найденные подписки</string>
+    <string name="settings_detected_hint">Просмотрите предложения, найденные автоматически</string>
+    <string name="settings_section_about">О приложении</string>
+    <string name="settings_version">Версия</string>
+    <string name="settings_privacy">Данные остаются на устройстве</string>
+    <string name="settings_privacy_hint">Всё хранится локально. Загружаются только курсы валют.</string>
+
+    <!-- Detected -->
+    <string name="detected_title">Найденные подписки</string>
+    <string name="detected_back">Назад</string>
+    <string name="detected_intro">Найдено автоматически. Добавьте те, за которые вы действительно платите.</string>
+    <string name="detected_empty_title">Пока ничего не найдено</string>
+    <string name="detected_empty_message">Включите чтение уведомлений о платежах или просканируйте установленные приложения в настройках. Также можно отправить в SubTrack текст чека или SMS. Предложения появятся здесь.</string>
+    <string name="detected_source_notification">Уведомление</string>
+    <string name="detected_source_app">Установленное приложение</string>
+    <string name="detected_source_shared">Полученный текст</string>
+    <string name="detected_show_text">Показать исходный текст</string>
+    <string name="detected_hide_text">Скрыть исходный текст</string>
+    <string name="detected_add">Добавить</string>
+    <string name="detected_dismiss">Скрыть</string>
+    <string name="detected_dismissed">Предложение скрыто</string>
+    <string name="detected_undo">Отменить</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">Все подписки в одном месте</string>
+    <string name="onboarding_welcome_body">Смотрите, за что и когда вы платите и сколько это стоит в месяц. Продление больше не станет сюрпризом.</string>
+    <string name="onboarding_currency_title">Выберите основную валюту</string>
+    <string name="onboarding_currency_body">Подписки в других валютах пересчитываются в неё, поэтому итоги всегда сопоставимы.</string>
+    <string name="onboarding_currency_change">Ещё</string>
+    <string name="onboarding_detect_title">Автоматическое определение</string>
+    <string name="onboarding_detect_body">SubTrack может находить подписки по уведомлениям о платежах и установленным приложениям. Всё обрабатывается на вашем устройстве.</string>
+    <string name="onboarding_allow_access">Разрешить доступ к уведомлениям</string>
+    <string name="onboarding_access_granted">Доступ к уведомлениям предоставлен</string>
+    <string name="onboarding_scan_apps">Сканировать установленные приложения</string>
+    <plurals name="onboarding_scan_found">
+        <item quantity="one">Найдено %d предложение</item>
+        <item quantity="few">Найдено %d предложения</item>
+        <item quantity="many">Найдено %d предложений</item>
+        <item quantity="other">Найдено %d предложения</item>
+    </plurals>
+    <string name="onboarding_optional">Необязательно. Это можно изменить позже в настройках.</string>
+    <string name="onboarding_skip">Пропустить</string>
+    <string name="onboarding_next">Далее</string>
+    <string name="onboarding_get_started">Начать</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_channel_reminders">Напоминания об оплате</string>
+    <string name="notif_channel_reminders_desc">Напоминания перед списанием по подпискам и об окончании пробного периода</string>
+    <string name="notif_channel_detection">Найденные подписки</string>
+    <string name="notif_channel_detection_desc">Подписки, найденные автоматически и ожидающие вашей проверки</string>
+
+    <string name="notif_reminder_title_today">%1$s спишется сегодня</string>
+    <string name="notif_reminder_title_tomorrow">%1$s спишется завтра</string>
+    <plurals name="notif_reminder_title_days">
+        <item quantity="one">%1$s спишется через %2$d день</item>
+        <item quantity="few">%1$s спишется через %2$d дня</item>
+        <item quantity="many">%1$s спишется через %2$d дней</item>
+        <item quantity="other">%1$s спишется через %2$d дня</item>
+    </plurals>
+    <string name="notif_reminder_text">%1$s · %2$s</string>
+    <string name="notif_price_converted">%1$s (≈ %2$s)</string>
+
+    <string name="notif_trial_title">%1$s — пробный период заканчивается</string>
+    <string name="notif_trial_text_today">Пробный период заканчивается сегодня — отмените, если подписка не нужна</string>
+    <plurals name="notif_trial_text">
+        <item quantity="one">Пробный период закончится через %1$d день — отмените, если подписка не нужна</item>
+        <item quantity="few">Пробный период закончится через %1$d дня — отмените, если подписка не нужна</item>
+        <item quantity="many">Пробный период закончится через %1$d дней — отмените, если подписка не нужна</item>
+        <item quantity="other">Пробный период закончится через %1$d дня — отмените, если подписка не нужна</item>
+    </plurals>
+
+    <string name="notif_detected_title">Найдена новая подписка</string>
+    <string name="notif_detected_text">%1$s — нажмите, чтобы проверить</string>
+    <string name="notif_detected_text_amount">%1$s · %2$s — нажмите, чтобы проверить</string>
+
+    <string name="tx_default_expense">Покупка</string>
+    <string name="tx_default_income">Поступление</string>
+
+    <string name="notif_channel_amount">Операции без суммы</string>
+    <string name="notif_channel_amount_desc">Спрашивает сумму, если банк не прислал её в уведомлении</string>
+    <string name="notif_amount_title">Сколько потратили в %1$s?</string>
+    <string name="notif_amount_text">Банк не прислал сумму — ответьте здесь, и операция запишется</string>
+    <string name="notif_amount_invalid">Не удалось распознать сумму — введите просто число, например 350</string>
+    <string name="notif_amount_action">Указать сумму</string>
+    <string name="notif_amount_hint">Сумма, %1$s</string>
+    <string name="notif_amount_saved">Записано: %1$s · %2$s</string>
+
+    <string name="notif_amount_action_remember">Указать и запомнить</string>
+    <string name="notif_amount_saved_remembered">Записано и запомнено: %1$s · %2$s</string>
+    <string name="notif_action_cancel_sub">Отменить подписку</string>
+    <string name="notif_action_later">Напомнить позже</string>
+</resources>

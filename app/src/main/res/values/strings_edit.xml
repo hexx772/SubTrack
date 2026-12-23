@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Currency picker -->
+    <string name="currency_title">Select currency</string>
+    <string name="currency_search">Search by code, name or symbol</string>
+    <string name="currency_clear">Clear search</string>
+    <string name="currency_popular">Popular</string>
+    <string name="currency_all">All currencies</string>
+    <string name="currency_none">No currencies found</string>
+    <string name="currency_selected">Selected</string>
+
+    <!-- Edit subscription -->
+    <string name="edit_title_new">New subscription</string>
+    <string name="edit_title_edit">Edit subscription</string>
+    <string name="edit_save">Save</string>
+    <string name="edit_close">Close</string>
+    <string name="edit_clear">Clear</string>
+    <string name="edit_ok">OK</string>
+    <string name="edit_cancel">Cancel</string>
+    <string name="edit_picker_title">Choose a service</string>
+    <string name="edit_picker_search">Search services</string>
+    <string name="edit_picker_all">All</string>
+    <string name="edit_picker_custom">Custom subscription</string>
+    <string name="edit_picker_custom_hint">Enter any name, price and billing cycle</string>
+    <string name="edit_picker_empty">No matching services. Create a custom subscription instead.</string>
+    <string name="edit_preview_placeholder">Subscription name</string>
+    <string name="edit_name">Name</string>
+    <string name="edit_price">Price</string>
+    <string name="edit_error_name">Enter a name</string>
+    <string name="edit_error_price">Enter a price greater than zero</string>
+    <string name="edit_approx_in_base">≈ %1$s in your main currency</string>
+    <string name="edit_rate_unavailable">No exchange rate for %1$s</string>
+    <string name="edit_section_cycle">Billing cycle</string>
+    <string name="edit_cycle_weekly">Weekly</string>
+    <string name="edit_cycle_monthly">Monthly</string>
+    <string name="edit_cycle_yearly">Yearly</string>
+    <string name="edit_cycle_custom">Custom</string>
+    <string name="edit_every">Every</string>
+    <string name="edit_decrease">Decrease</string>
+    <string name="edit_increase">Increase</string>
+    <string name="edit_first_payment">First payment date</string>
+    <string name="edit_next_payment">Next payment: %1$s</string>
+    <string name="edit_section_category">Category</string>
+    <string name="edit_section_color">Color</string>
+    <string name="edit_color_selected">Selected color</string>
+    <string name="edit_trial">Free trial</string>
+    <string name="edit_trial_hint">The first charge happens when the trial ends</string>
+    <string name="edit_trial_end">Trial ends</string>
+    <string name="edit_reminder">Reminder</string>
+    <string name="edit_reminder_none">No reminder</string>
+    <string name="edit_reminder_same_day">On the day of payment</string>
+    <string name="edit_payment_method">Payment method</string>
+    <string name="edit_website">Website</string>
+    <string name="edit_notes">Notes</string>
+    <string name="edit_discard_title">Discard changes?</string>
+    <string name="edit_discard_message">Your unsaved changes will be lost.</string>
+    <string name="edit_discard">Discard</string>
+    <string name="edit_keep_editing">Keep editing</string>
+    <string name="edit_reminder_week_before">1 week before</string>
+    <plurals name="edit_reminder_days_before">
+        <item quantity="one">%d day before</item>
+        <item quantity="other">%d days before</item>
+    </plurals>
+    <plurals name="edit_unit_days">
+        <item quantity="one">day</item>
+        <item quantity="other">days</item>
+    </plurals>
+    <plurals name="edit_unit_weeks">
+        <item quantity="one">week</item>
+        <item quantity="other">weeks</item>
+    </plurals>
+    <plurals name="edit_unit_months">
+        <item quantity="one">month</item>
+        <item quantity="other">months</item>
+    </plurals>
+    <plurals name="edit_unit_years">
+        <item quantity="one">year</item>
+        <item quantity="other">years</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_currency">Currency</string>
+    <string name="settings_base_currency">Main currency</string>
+    <string name="settings_rates">Exchange rates</string>
+    <string name="settings_rates_bundled">Bundled offline rates</string>
+    <string name="settings_rates_updated">Updated %1$s</string>
+    <string name="settings_rates_update">Update now</string>
+    <string name="settings_rates_ok">Exchange rates updated</string>
+    <string name="settings_rates_failed">Could not update rates. Check your connection.</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Dynamic color</string>
+    <string name="settings_dynamic_color_hint">Use colors from your wallpaper</string>
+    <string name="settings_section_reminders">Reminders</string>
+    <string name="settings_reminders">Payment reminders</string>
+    <string name="settings_reminders_hint">Get notified before a subscription renews</string>
+    <string name="settings_default_reminder">Default reminder</string>
+    <string name="settings_post_permission">Allow notifications</string>
+    <string name="settings_post_permission_hint">Required to show payment reminders</string>
+    <string name="settings_allow">Allow</string>
+    <string name="settings_section_detection">Auto-detection</string>
+    <string name="settings_detection_intro">SubTrack can find subscriptions from payment notifications of your bank or Google Play. Text is processed only on the device.</string>
+    <string name="settings_read_notifications">Read payment notifications</string>
+    <string name="settings_access_granted">Notification access granted</string>
+    <string name="settings_access_paused">Access granted, detection is turned off</string>
+    <string name="settings_access_missing">Notification access is not granted. Turn on to open system settings.</string>
+    <string name="settings_scan_apps">Scan installed apps</string>
+    <string name="settings_scan_apps_hint">Find subscription apps on this phone</string>
+    <string name="settings_scan">Scan</string>
+    <string name="settings_scan_none">No new subscription apps found</string>
+    <string name="settings_scan_failed">Scan failed</string>
+    <plurals name="settings_scan_found">
+        <item quantity="one">Found %d new suggestion</item>
+        <item quantity="other">Found %d new suggestions</item>
+    </plurals>
+    <string name="settings_share_receipt">Share a receipt</string>
+    <string name="settings_share_receipt_hint">Share the text of a receipt, SMS or bank message to SubTrack from any app and it will be recognized.</string>
+    <string name="settings_detected">Detected subscriptions</string>
+    <string name="settings_detected_hint">Review suggestions found automatically</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_privacy">Data stays on your device</string>
+    <string name="settings_privacy_hint">Everything is stored locally. Only exchange rates are downloaded.</string>
+
+    <!-- Detected -->
+    <string name="detected_title">Detected subscriptions</string>
+    <string name="detected_back">Back</string>
+    <string name="detected_intro">These were found automatically. Add the ones you actually pay for.</string>
+    <string name="detected_empty_title">Nothing detected yet</string>
+    <string name="detected_empty_message">Turn on payment notification reading or scan installed apps in Settings. You can also share the text of a receipt or SMS to SubTrack. Suggestions will appear here.</string>
+    <string name="detected_source_notification">Notification</string>
+    <string name="detected_source_app">Installed app</string>
+    <string name="detected_source_shared">Shared text</string>
+    <string name="detected_show_text">Show original text</string>
+    <string name="detected_hide_text">Hide original text</string>
+    <string name="detected_add">Add</string>
+    <string name="detected_dismiss">Dismiss</string>
+    <string name="detected_dismissed">Suggestion dismissed</string>
+    <string name="detected_undo">Undo</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">All your subscriptions in one place</string>
+    <string name="onboarding_welcome_body">See what you pay, when you pay it and how much it costs per month. Never be surprised by a renewal again.</string>
+    <string name="onboarding_currency_title">Choose your main currency</string>
+    <string name="onboarding_currency_body">Subscriptions in other currencies are converted to it, so totals are always comparable.</string>
+    <string name="onboarding_currency_change">More</string>
+    <string name="onboarding_detect_title">Automatic detection</string>
+    <string name="onboarding_detect_body">SubTrack can find subscriptions from payment notifications and installed apps. Everything is processed on your device.</string>
+    <string name="onboarding_allow_access">Allow notification access</string>
+    <string name="onboarding_access_granted">Notification access granted</string>
+    <string name="onboarding_scan_apps">Scan installed apps</string>
+    <plurals name="onboarding_scan_found">
+        <item quantity="one">Found %d suggestion</item>
+        <item quantity="other">Found %d suggestions</item>
+    </plurals>
+    <string name="onboarding_optional">Optional. You can change this later in Settings.</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get started</string>
+</resources>

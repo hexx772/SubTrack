@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home -->
+    <string name="home_greeting_morning">Good morning</string>
+    <string name="home_greeting_afternoon">Good afternoon</string>
+    <string name="home_greeting_evening">Good evening</string>
+    <string name="home_greeting_night">Good night</string>
+    <string name="home_spending_per_month">Spending per month</string>
+    <string name="home_per_year">Per year</string>
+    <string name="home_active_label">Subscriptions</string>
+    <plurals name="home_active_count">
+        <item quantity="one">%d active</item>
+        <item quantity="other">%d active</item>
+    </plurals>
+    <string name="home_unconvertible">Can\'t convert %1$s — these subscriptions are not included in the totals.</string>
+    <plurals name="home_detected_banner">
+        <item quantity="one">%d new subscription detected</item>
+        <item quantity="other">%d new subscriptions detected</item>
+    </plurals>
+    <string name="home_review">Review</string>
+    <string name="home_upcoming">Upcoming payments</string>
+    <string name="home_upcoming_empty">No payments in the next 30 days</string>
+    <string name="home_categories">Where your money goes</string>
+    <string name="home_see_stats">See stats</string>
+    <string name="home_others">Others</string>
+    <string name="home_all_subscriptions">All subscriptions</string>
+    <string name="home_add">Add</string>
+    <string name="home_empty_title">No subscriptions yet</string>
+    <string name="home_empty_message">Add your first subscription to see how much you spend and never miss a payment.</string>
+    <string name="home_empty_action">Add subscription</string>
+
+    <!-- List -->
+    <string name="list_title">Subscriptions</string>
+    <string name="list_search">Search</string>
+    <string name="list_search_hint">Search subscriptions</string>
+    <string name="list_close_search">Close search</string>
+    <string name="list_clear">Clear</string>
+    <string name="list_sort">Sort</string>
+    <string name="list_sort_next">Next payment</string>
+    <string name="list_sort_price">Price, high to low</string>
+    <string name="list_sort_name">Name</string>
+    <string name="list_filter_all">All</string>
+    <string name="list_status_active">Active</string>
+    <string name="list_status_paused">Paused</string>
+    <string name="list_status_cancelled">Cancelled</string>
+    <string name="list_trial">Trial</string>
+    <string name="list_next_payment">Next: %1$s</string>
+    <string name="list_add">Add subscription</string>
+    <string name="list_empty_title">Nothing here yet</string>
+    <string name="list_empty_message">Your subscriptions will show up here once you add them.</string>
+    <string name="list_no_results_title">No matches</string>
+    <string name="list_no_results_message">Try a different search or change the filters.</string>
+    <string name="list_reset_filters">Reset filters</string>
+
+    <!-- Detail -->
+    <string name="detail_back">Back</string>
+    <string name="detail_edit">Edit</string>
+    <string name="detail_trial">Trial</string>
+    <string name="detail_next_payment">Next payment</string>
+    <string name="detail_per_month">Per month</string>
+    <string name="detail_per_year">Per year</string>
+    <string name="detail_info">Details</string>
+    <string name="detail_started">Started</string>
+    <string name="detail_trial_ends">Trial ends</string>
+    <string name="detail_total_spent">Total spent so far</string>
+    <string name="detail_no_payments_yet">No payments yet</string>
+    <plurals name="detail_payments_count">
+        <item quantity="one">%d payment</item>
+        <item quantity="other">%d payments</item>
+    </plurals>
+    <string name="detail_payment_method">Payment method</string>
+    <string name="detail_notes">Notes</string>
+    <string name="detail_manage">Manage / cancel subscription</string>
+    <string name="detail_open_website">Open website</string>
+    <string name="detail_upcoming">Upcoming payments</string>
+    <string name="detail_pause">Pause</string>
+    <string name="detail_resume">Resume</string>
+    <string name="detail_mark_cancelled">Mark as cancelled</string>
+    <string name="detail_reactivate">Reactivate</string>
+    <string name="detail_delete">Delete</string>
+    <string name="detail_delete_title">Delete subscription?</string>
+    <string name="detail_delete_message">\"%1$s\" will be removed permanently. This can\'t be undone.</string>
+    <string name="detail_delete_confirm">Delete</string>
+    <string name="detail_cancel">Cancel</string>
+
+    <!-- Stats -->
+    <string name="stats_title">Statistics</string>
+    <string name="stats_monthly">Monthly</string>
+    <string name="stats_yearly">Yearly</string>
+    <string name="stats_by_category">By category</string>
+    <string name="stats_per_month">per month</string>
+    <string name="stats_per_year">per year</string>
+    <string name="stats_no_active">No active subscriptions</string>
+    <string name="stats_forecast">Next 6 months</string>
+    <string name="stats_forecast_note">Payments per calendar month, in %1$s</string>
+    <string name="stats_thousand_suffix">k</string>
+    <string name="stats_by_currency">By currency</string>
+    <string name="stats_most_expensive">Most expensive</string>
+    <string name="stats_prev_month">Previous month</string>
+    <string name="stats_next_month">Next month</string>
+    <string name="stats_month_total">Total this month</string>
+    <string name="stats_tap_day">Tap a day to see its payments</string>
+    <string name="stats_payments_on">Payments on %1$s</string>
+    <string name="stats_no_payments_day">No payments on this day</string>
+    <plurals name="stats_payments_count">
+        <item quantity="one">%d payment</item>
+        <item quantity="other">%d payments</item>
+    </plurals>
+    <string name="stats_empty_title">No data yet</string>
+    <string name="stats_empty_message">Add subscriptions to see charts, forecasts and the payment calendar.</string>
+</resources>

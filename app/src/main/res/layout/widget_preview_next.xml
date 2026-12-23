@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_pv_bg_tonal" android:orientation="vertical" android:padding="12dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+<FrameLayout android:layout_width="34dp" android:layout_height="34dp" android:background="@drawable/widget_pv_oval_primary">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:textStyle="bold" android:maxLines="1" android:text="@string/widget_preview_letter2" android:textColor="@color/wpv_on_primary" android:textSize="15sp" />
+</FrameLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:maxLines="1" android:text="@string/widget_preview_name2" android:textColor="@color/wpv_on_container" android:textSize="14sp" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:text="@string/widget_pv_cycle" android:textColor="@color/wpv_on_container" android:textSize="10.5sp" />
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="bottom" android:orientation="horizontal">
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textStyle="bold" android:maxLines="1" android:text="@string/widget_preview_amount2" android:textColor="@color/wpv_on_container" android:textSize="27sp" />
+<ImageView android:layout_width="49dp" android:layout_height="34dp" android:layout_marginBottom="3dp" android:contentDescription="@null" android:scaleType="fitEnd" android:src="@drawable/widget_cat_loaf_grey" />
+</LinearLayout>
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:background="@drawable/widget_pv_pill_inset" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="4dp" android:paddingBottom="4dp">
+<ImageView android:layout_width="12dp" android:layout_height="12dp" android:tint="@color/wpv_on_container" android:contentDescription="@null" android:scaleType="fitCenter" android:src="@drawable/widget_ic_calendar" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:fontFamily="sans-serif-medium" android:maxLines="1" android:text="@string/widget_pv_chip_date" android:textColor="@color/wpv_on_container" android:textSize="10.5sp" />
+</LinearLayout>
+<FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:text="@string/widget_pv_days_of" android:textColor="@color/wpv_on_container" android:textSize="10.5sp" />
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="end" android:fontFamily="sans-serif-medium" android:maxLines="1" android:text="@string/widget_pv_card" android:textColor="@color/wpv_on_container" android:textSize="10.5sp" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="4dp" android:background="@drawable/widget_pv_bar_inset" android:orientation="horizontal" android:weightSum="100">
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="90" android:background="@drawable/widget_pv_bar_fill" />
+</LinearLayout>
+</LinearLayout>

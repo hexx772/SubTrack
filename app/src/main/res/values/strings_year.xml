@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="year_title">Year in review</string>
+    <string name="year_back">Back</string>
+    <string name="year_forecast_label">Subscriptions per year, forecast</string>
+    <string name="year_monthly_average">%1$s a month on average</string>
+    <string name="year_paid_label">Actually paid in %1$d</string>
+    <string name="year_paid_none">No subscription charges recorded yet</string>
+    <string name="year_spent_label">All spending in %1$d</string>
+    <string name="year_top">Most expensive per year</string>
+    <string name="year_per_year">%1$s a year</string>
+    <string name="year_empty_title">Nothing to sum up yet</string>
+    <string name="year_empty_message">Add a subscription to see what it costs per year.</string>
+    <string name="year_unconvertible">No rate for %1$s, not in the totals</string>
+    <plurals name="year_paid_count">
+        <item quantity="one">%d charge</item>
+        <item quantity="other">%d charges</item>
+    </plurals>
+</resources>

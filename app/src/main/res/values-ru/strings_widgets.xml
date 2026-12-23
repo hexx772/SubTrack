@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="widget_monthly_name">Расходы за месяц</string>
+    <string name="widget_monthly_desc">Общая сумма ежемесячных расходов на подписки.</string>
+    <string name="widget_upcoming_name">Ближайшие платежи</string>
+    <string name="widget_upcoming_desc">Список ближайших платежей по подпискам.</string>
+    <string name="widget_next_name">Следующий платёж</string>
+    <string name="widget_next_desc">Подписка, которая продлевается следующей.</string>
+
+    <string name="widget_per_month">В месяц</string>
+    <string name="widget_per_year_active">≈ %1$s в год · активных: %2$d</string>
+    <string name="widget_next_line">Далее: %1$s · %2$s</string>
+    <string name="widget_upcoming_title">Ближайшие</string>
+    <string name="widget_total_month">Итого в месяц: %1$s</string>
+    <string name="widget_empty_upcoming">Нет ближайших платежей</string>
+    <string name="widget_add_subscription">Добавить подписку</string>
+    <string name="widget_add_cd">Добавить подписку</string>
+    <string name="widget_next_empty">Нет активных подписок</string>
+    <string name="widget_today">Сегодня</string>
+    <string name="widget_tomorrow">Завтра</string>
+    <string name="widget_today_lower">сегодня</string>
+    <string name="widget_tomorrow_lower">завтра</string>
+    <string name="widget_overdue">Просрочено</string>
+
+    <plurals name="widget_days_left">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дня</item>
+        <item quantity="many">%d дней</item>
+        <item quantity="other">%d дня</item>
+    </plurals>
+    <plurals name="widget_in_days">
+        <item quantity="one">через %d день</item>
+        <item quantity="few">через %d дня</item>
+        <item quantity="many">через %d дней</item>
+        <item quantity="other">через %d дня</item>
+    </plurals>
+
+    <string name="widget_preview_total">9 480 ₽</string>
+    <string name="widget_preview_year_line">≈ 154 200 ₽ в год · 9 подписок</string>
+    <string name="widget_preview_year_short">≈ 113 760 ₽ в год</string>
+    <string name="widget_preview_letter">Я</string>
+    <string name="widget_preview_letter2">К</string>
+    <string name="widget_preview_letter3">О</string>
+    <string name="widget_preview_name">Яндекс Плюс</string>
+    <string name="widget_preview_name2">Кинопоиск</string>
+    <string name="widget_preview_name3">Okko</string>
+    <string name="widget_preview_days">3 дня</string>
+    <string name="widget_preview_in_days">через 3 дня · 4 дек.</string>
+    <string name="widget_preview_in_days2">через 8 дней · 9 дек.</string>
+    <string name="widget_preview_in_days3">через 14 дней · 15 дек.</string>
+    <string name="widget_preview_amount">399 ₽</string>
+    <string name="widget_preview_amount2">299 ₽</string>
+    <string name="widget_preview_amount3">499 ₽</string>
+
+    <string name="widget_preview_subs">9 подписок</string>
+    <string name="widget_preview_in_days_short">через 3 дня</string>
+    <string name="widget_preview_in_days_short2">через 8 дней</string>
+
+    <!-- Настройки виджета -->
+    <string name="widget_per_year_subs">≈ %1$s в год · %2$s</string>
+    <plurals name="widget_subs_count">
+        <item quantity="one">%d подписка</item>
+        <item quantity="few">%d подписки</item>
+        <item quantity="many">%d подписок</item>
+        <item quantity="other">%d подписки</item>
+    </plurals>
+    <string name="widget_per_year_only">≈ %1$s в год</string>
+    <string name="widget_active_n">активных: %d</string>
+    <string name="widget_config_title">Настройка виджета</string>
+    <string name="widget_config_cat">Котик</string>
+    <string name="widget_config_bg">Фон</string>
+    <string name="widget_config_done">Готово</string>
+    <string name="widget_cat_none">Без кота</string>
+    <string name="widget_cat_calico">Пёстрый</string>
+    <string name="widget_cat_black">Чёрный</string>
+    <string name="widget_cat_ginger">Рыжий</string>
+    <string name="widget_cat_grey">Серый</string>
+    <string name="widget_cat_loaf_calico">Пёстрый</string>
+    <string name="widget_cat_loaf_black">Чёрный</string>
+    <string name="widget_cat_loaf_ginger">Рыжий</string>
+    <string name="widget_cat_loaf_grey">Серый</string>
+    <string name="widget_cat_group_lying">Лежат</string>
+    <string name="widget_cat_group_sitting">Сидят</string>
+    <string name="widget_bg_tonal">Тональный</string>
+    <string name="widget_bg_surface">Обычный</string>
+    <string name="widget_bg_soft">Мягкий</string>
+    <string name="widget_preview_date">4 дек.</string>
+
+    <!-- Виджеты трат -->
+    <string name="widget_spend_month_name">Траты за месяц</string>
+    <string name="widget_spend_month_desc">Траты за месяц, изменение к прошлому месяцу и за сегодня.</string>
+    <string name="widget_cashflow_name">Доходы и расходы</string>
+    <string name="widget_cashflow_desc">Сколько пришло, сколько ушло и баланс месяца.</string>
+    <string name="widget_recent_name">Последние операции</string>
+    <string name="widget_recent_desc">Последние операции и кнопки быстрого добавления.</string>
+    <string name="widget_categories_name">Категории</string>
+    <string name="widget_categories_desc">Главные категории трат за месяц.</string>
+
+    <string name="widget_spent_in">Потрачено в %1$s</string>
+    <string name="widget_spent_short">Потрачено</string>
+    <string name="widget_today_spent">Сегодня: %1$s</string>
+    <string name="widget_delta_vs">%1$s %2$d%% к %3$s</string>
+    <string name="widget_delta_short">%1$s %2$d%%</string>
+    <string name="widget_delta_flat">= к %1$s</string>
+    <string name="widget_came_in">Пришло</string>
+    <string name="widget_went_out">Ушло</string>
+    <string name="widget_balance_month">Баланс месяца</string>
+    <string name="widget_balance">Баланс</string>
+    <string name="widget_income_off">Доходы не учитываются</string>
+    <string name="widget_recent_title">Последние операции</string>
+    <string name="widget_recent_title_short">Операции</string>
+    <string name="widget_recent_empty">Операции появятся автоматически из уведомлений банка</string>
+    <string name="widget_add_expense_cd">Добавить расход</string>
+    <string name="widget_add_income_cd">Добавить доход</string>
+    <string name="widget_yesterday">вчера</string>
+    <string name="widget_categories_title">Куда ушли деньги · %1$s</string>
+    <string name="widget_categories_short">Категории</string>
+    <string name="widget_categories_empty">В этом месяце трат пока нет</string>
+    <string name="widget_total_label">Всего</string>
+
+    <string-array name="widget_months_nom">
+        <item>январь</item><item>февраль</item><item>март</item><item>апрель</item><item>май</item><item>июнь</item>
+        <item>июль</item><item>август</item><item>сентябрь</item><item>октябрь</item><item>ноябрь</item><item>декабрь</item>
+    </string-array>
+    <string-array name="widget_months_prep">
+        <item>январе</item><item>феврале</item><item>марте</item><item>апреле</item><item>мае</item><item>июне</item>
+        <item>июле</item><item>августе</item><item>сентябре</item><item>октябре</item><item>ноябре</item><item>декабре</item>
+    </string-array>
+    <string-array name="widget_months_dat">
+        <item>январю</item><item>февралю</item><item>марту</item><item>апрелю</item><item>маю</item><item>июню</item>
+        <item>июлю</item><item>августу</item><item>сентябрю</item><item>октябрю</item><item>ноябрю</item><item>декабрю</item>
+    </string-array>
+
+    <string name="widget_pv_spend_label">Потрачено в декабре</string>
+    <string name="widget_pv_spend_total">45 280 ₽</string>
+    <string name="widget_pv_spend_delta">▲ 12% к ноябрю</string>
+    <string name="widget_pv_spend_today">Сегодня: 1 250 ₽</string>
+    <string name="widget_pv_income_value">+85 120 ₽</string>
+    <string name="widget_pv_expense_value">−45 280 ₽</string>
+    <string name="widget_pv_balance_value">+39 840 ₽</string>
+    <string name="widget_pv_tx1_title">Пятёрочка</string>
+    <string name="widget_pv_tx1_sub">Продукты · 14:32</string>
+    <string name="widget_pv_tx1_amount">−1 250 ₽</string>
+    <string name="widget_pv_tx2_title">Кофемания</string>
+    <string name="widget_pv_tx2_sub">Кафе · 12:05</string>
+    <string name="widget_pv_tx2_amount">−389 ₽</string>
+    <string name="widget_pv_tx3_title">Зарплата</string>
+    <string name="widget_pv_tx3_sub">Зарплата · 10:00</string>
+    <string name="widget_pv_tx3_amount">+85 000 ₽</string>
+    <string name="widget_pv_cat1">Продукты</string>
+    <string name="widget_pv_cat1_amount">12 400 ₽</string>
+    <string name="widget_pv_cat2">Кафе и рестораны</string>
+    <string name="widget_pv_cat2_amount">6 200 ₽</string>
+    <string name="widget_pv_cat3">Другое</string>
+    <string name="widget_pv_cat3_amount">3 980 ₽</string>
+    <string name="widget_pv_cat_title">Куда ушли деньги · декабрь</string>
+
+    <!-- Траты за день -->
+    <string name="widget_spend_today_name">Траты за день</string>
+    <string name="widget_spend_today_desc">Траты за сегодня, последняя операция и динамика за 7 дней.</string>
+    <string name="widget_yesterday_cap">Вчера</string>
+    <plurals name="widget_ops_count">
+        <item quantity="one">%d операция</item>
+        <item quantity="few">%d операции</item>
+        <item quantity="many">%d операций</item>
+        <item quantity="other">%d операции</item>
+    </plurals>
+    <plurals name="widget_days_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">день</item>
+        <item quantity="few">дня</item>
+        <item quantity="many">дней</item>
+        <item quantity="other">дня</item>
+    </plurals>
+    <string name="widget_today_last">последняя: %1$s %2$s</string>
+    <string name="widget_today_none">Сегодня трат нет</string>
+    <string name="widget_no_amount">%d без суммы</string>
+    <string name="widget_week_label">За 7 дней</string>
+    <string name="widget_pv_today_total">1 250 ₽</string>
+    <string name="widget_pv_today_ops">3 операции</string>
+    <string name="widget_pv_today_last">последняя: Пятёрочка 14:32</string>
+    <string name="widget_pv_today_date">Ср, 2 дек.</string>
+    <string name="widget_pv_today_week">7 дней · 8 940 ₽</string>
+    <string name="widget_pv_ring_num">3</string>
+    <string name="widget_pv_ring_unit">дня</string>
+
+    <string name="widget_pv_tile_day1">4</string>
+    <string name="widget_pv_tile_day2">9</string>
+    <string name="widget_pv_tile_mon">дек</string>
+    <string name="widget_pv_cat4">Такси</string>
+    <string name="widget_pv_cat4_amount">2 150 ₽</string>
+    <string name="widget_pv_delta_chip">▲ 12%</string>
+    <string name="widget_until">До %1$s</string>
+    <string name="widget_days_of">%1$d из %2$d дн.</string>
+    <string name="widget_pv_until">До 15 дек.</string>
+    <string name="widget_pv_days_of">27 из 30 дн.</string>
+    <string name="widget_pv_card">•• 1234</string>
+    <string name="widget_pv_chip_date">4 дек. · через 3 дня</string>
+    <string name="widget_pv_cycle">ежемесячно</string>
+    <string name="widget_pv_more">+3</string>
+    <string name="widget_pv_chip_total">1 197 ₽</string>
+    <string name="widget_pv_sub_in_days">через 3 дня</string>
+    <string name="widget_pv_tile_day3">12</string>
+    <string name="widget_preview_in_days_short3">через 11 дней</string>
+    <string name="widget_spent_for">Траты за %1$s</string>
+    <string name="widget_heat_less">меньше</string>
+    <string name="widget_heat_more">больше</string>
+    <string name="widget_heat_today">сегодня выделено</string>
+    <plurals name="widget_weeks_n">
+        <item quantity="one">%d неделя</item>
+        <item quantity="few">%d недели</item>
+        <item quantity="many">%d недель</item>
+        <item quantity="other">%d недели</item>
+    </plurals>
+    <string name="widget_last_at">Последняя · %1$s</string>
+    <plurals name="widget_ops_days">
+        <item quantity="one">%1$d за %2$d день</item>
+        <item quantity="few">%1$d за %2$d дня</item>
+        <item quantity="many">%1$d за %2$d дней</item>
+        <item quantity="other">%1$d за %2$d дня</item>
+    </plurals>
+    <string name="widget_ops_title">Операции</string>
+    <string name="widget_balance_cap">Баланс</string>
+    <string name="widget_pv_spent_for">Траты за декабрь</string>
+    <string name="widget_pv_balance_label">Баланс · декабрь</string>
+    <string name="widget_pv_pct">95%</string>
+    <string name="widget_pv_ops_chip">4 за 2 дня</string>
+    <string name="widget_pv_in">+85 120 ₽</string>
+    <string name="widget_pv_out">−4 495 ₽</string>
+    <string name="widget_pv_last_at">Последняя · 14:32</string>
+    <string name="widget_pv_day_sum1">−1 479 ₽</string>
+    <string name="widget_pv_day_sum2">+85 000 ₽</string>
+    <string name="widget_pv_cat_label">Категории · декабрь</string>
+    <string name="widget_pv_cat_total">22 580 ₽</string>
+</resources>

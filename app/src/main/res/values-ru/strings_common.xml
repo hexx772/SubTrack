@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SubTrack</string>
+
+    <string name="nav_home">Главная</string>
+    <string name="nav_subscriptions">Подписки</string>
+    <string name="nav_stats">Статистика</string>
+    <string name="nav_settings">Настройки</string>
+
+    <string name="common_today">сегодня</string>
+    <string name="common_tomorrow">завтра</string>
+    <string name="common_overdue">просрочено</string>
+    <plurals name="common_in_days">
+        <item quantity="one">через %d день</item>
+        <item quantity="few">через %d дня</item>
+        <item quantity="many">через %d дней</item>
+        <item quantity="other">через %d дня</item>
+    </plurals>
+
+    <string name="category_video">Видео</string>
+    <string name="category_music">Музыка</string>
+    <string name="category_gaming">Игры</string>
+    <string name="category_ai">ИИ</string>
+    <string name="category_software">Программы</string>
+    <string name="category_cloud">Облако</string>
+    <string name="category_news">Новости</string>
+    <string name="category_reading">Книги</string>
+    <string name="category_fitness">Фитнес</string>
+    <string name="category_education">Обучение</string>
+    <string name="category_shopping">Покупки</string>
+    <string name="category_mobile">Связь</string>
+    <string name="category_vpn">VPN</string>
+    <string name="category_other">Другое</string>
+
+    <string name="cycle_daily">ежедневно</string>
+    <string name="cycle_weekly">еженедельно</string>
+    <string name="cycle_monthly">ежемесячно</string>
+    <string name="cycle_yearly">ежегодно</string>
+    <plurals name="cycle_every_days">
+        <item quantity="one">каждый %d день</item>
+        <item quantity="few">каждые %d дня</item>
+        <item quantity="many">каждые %d дней</item>
+        <item quantity="other">каждые %d дня</item>
+    </plurals>
+    <plurals name="cycle_every_weeks">
+        <item quantity="one">каждую %d неделю</item>
+        <item quantity="few">каждые %d недели</item>
+        <item quantity="many">каждые %d недель</item>
+        <item quantity="other">каждые %d недели</item>
+    </plurals>
+    <plurals name="cycle_every_months">
+        <item quantity="one">каждый %d месяц</item>
+        <item quantity="few">каждые %d месяца</item>
+        <item quantity="many">каждые %d месяцев</item>
+        <item quantity="other">каждые %d месяца</item>
+    </plurals>
+    <plurals name="cycle_every_years">
+        <item quantity="one">каждый %d год</item>
+        <item quantity="few">каждые %d года</item>
+        <item quantity="many">каждые %d лет</item>
+        <item quantity="other">каждые %d года</item>
+    </plurals>
+</resources>

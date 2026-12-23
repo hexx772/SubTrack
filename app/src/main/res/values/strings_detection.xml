@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_channel_reminders">Payment reminders</string>
+    <string name="notif_channel_reminders_desc">Reminders before subscription payments and when free trials end</string>
+    <string name="notif_channel_detection">Detected subscriptions</string>
+    <string name="notif_channel_detection_desc">Subscriptions found automatically, waiting for your review</string>
+
+    <string name="notif_reminder_title_today">%1$s — payment today</string>
+    <string name="notif_reminder_title_tomorrow">%1$s — payment tomorrow</string>
+    <plurals name="notif_reminder_title_days">
+        <item quantity="one">%1$s — payment in %2$d day</item>
+        <item quantity="other">%1$s — payment in %2$d days</item>
+    </plurals>
+    <string name="notif_reminder_text">%1$s · %2$s</string>
+    <string name="notif_price_converted">%1$s (≈ %2$s)</string>
+
+    <string name="notif_trial_title">%1$s — free trial ends</string>
+    <string name="notif_trial_text_today">Free trial ends today — cancel if you don\'t need it</string>
+    <plurals name="notif_trial_text">
+        <item quantity="one">Free trial ends in %1$d day — cancel if you don\'t need it</item>
+        <item quantity="other">Free trial ends in %1$d days — cancel if you don\'t need it</item>
+    </plurals>
+
+    <string name="notif_detected_title">New subscription detected</string>
+    <string name="notif_detected_text">%1$s — tap to review</string>
+    <string name="notif_detected_text_amount">%1$s · %2$s — tap to review</string>
+
+    <string name="tx_default_expense">Purchase</string>
+    <string name="tx_default_income">Income</string>
+
+    <string name="notif_channel_amount">Operations without an amount</string>
+    <string name="notif_channel_amount_desc">Asks for the amount when a bank notification does not contain one</string>
+    <string name="notif_amount_title">How much did you spend at %1$s?</string>
+    <string name="notif_amount_text">The bank did not send an amount — reply here to record it</string>
+    <string name="notif_amount_invalid">Could not read the amount — type just a number, e.g. 350</string>
+    <string name="notif_amount_action">Enter amount</string>
+    <string name="notif_amount_hint">Amount, %1$s</string>
+    <string name="notif_amount_saved">Recorded: %1$s · %2$s</string>
+
+    <string name="notif_amount_action_remember">Enter and remember</string>
+    <string name="notif_amount_saved_remembered">Recorded and remembered: %1$s · %2$s</string>
+    <string name="notif_action_cancel_sub">Cancel subscription</string>
+    <string name="notif_action_later">Remind later</string>
+</resources>

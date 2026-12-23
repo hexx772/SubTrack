@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home -->
+    <string name="home_greeting_morning">Доброе утро</string>
+    <string name="home_greeting_afternoon">Добрый день</string>
+    <string name="home_greeting_evening">Добрый вечер</string>
+    <string name="home_greeting_night">Доброй ночи</string>
+    <string name="home_spending_per_month">Расходы в месяц</string>
+    <string name="home_per_year">В год</string>
+    <string name="home_active_label">Подписки</string>
+    <plurals name="home_active_count">
+        <item quantity="one">%d активная</item>
+        <item quantity="few">%d активные</item>
+        <item quantity="many">%d активных</item>
+        <item quantity="other">%d активной</item>
+    </plurals>
+    <string name="home_unconvertible">Не удалось конвертировать %1$s — эти подписки не учтены в итогах.</string>
+    <plurals name="home_detected_banner">
+        <item quantity="one">Найдена %d новая подписка</item>
+        <item quantity="few">Найдено %d новые подписки</item>
+        <item quantity="many">Найдено %d новых подписок</item>
+        <item quantity="other">Найдено %d новой подписки</item>
+    </plurals>
+    <string name="home_review">Проверить</string>
+    <string name="home_upcoming">Ближайшие платежи</string>
+    <string name="home_upcoming_empty">В ближайшие 30 дней платежей нет</string>
+    <string name="home_categories">На что уходят деньги</string>
+    <string name="home_see_stats">Статистика</string>
+    <string name="home_others">Остальное</string>
+    <string name="home_all_subscriptions">Все подписки</string>
+    <string name="home_add">Добавить</string>
+    <string name="home_empty_title">Подписок пока нет</string>
+    <string name="home_empty_message">Добавьте первую подписку, чтобы видеть свои расходы и не пропускать платежи.</string>
+    <string name="home_empty_action">Добавить подписку</string>
+
+    <!-- List -->
+    <string name="list_title">Подписки</string>
+    <string name="list_search">Поиск</string>
+    <string name="list_search_hint">Поиск подписок</string>
+    <string name="list_close_search">Закрыть поиск</string>
+    <string name="list_clear">Очистить</string>
+    <string name="list_sort">Сортировка</string>
+    <string name="list_sort_next">По дате платежа</string>
+    <string name="list_sort_price">По цене, сначала дорогие</string>
+    <string name="list_sort_name">По названию</string>
+    <string name="list_filter_all">Все</string>
+    <string name="list_status_active">Активные</string>
+    <string name="list_status_paused">На паузе</string>
+    <string name="list_status_cancelled">Отменённые</string>
+    <string name="list_trial">Пробный период</string>
+    <string name="list_next_payment">Следующий: %1$s</string>
+    <string name="list_add">Добавить подписку</string>
+    <string name="list_empty_title">Здесь пока пусто</string>
+    <string name="list_empty_message">Ваши подписки появятся здесь, когда вы их добавите.</string>
+    <string name="list_no_results_title">Ничего не найдено</string>
+    <string name="list_no_results_message">Измените запрос или фильтры.</string>
+    <string name="list_reset_filters">Сбросить фильтры</string>
+
+    <!-- Detail -->
+    <string name="detail_back">Назад</string>
+    <string name="detail_edit">Изменить</string>
+    <string name="detail_trial">Пробный период</string>
+    <string name="detail_next_payment">Следующий платёж</string>
+    <string name="detail_per_month">В месяц</string>
+    <string name="detail_per_year">В год</string>
+    <string name="detail_info">Подробности</string>
+    <string name="detail_started">Начало</string>
+    <string name="detail_trial_ends">Пробный период до</string>
+    <string name="detail_total_spent">Потрачено за всё время</string>
+    <string name="detail_no_payments_yet">Платежей ещё не было</string>
+    <plurals name="detail_payments_count">
+        <item quantity="one">%d платёж</item>
+        <item quantity="few">%d платежа</item>
+        <item quantity="many">%d платежей</item>
+        <item quantity="other">%d платежа</item>
+    </plurals>
+    <string name="detail_payment_method">Способ оплаты</string>
+    <string name="detail_notes">Заметки</string>
+    <string name="detail_manage">Управление / отмена подписки</string>
+    <string name="detail_open_website">Открыть сайт</string>
+    <string name="detail_upcoming">Ближайшие платежи</string>
+    <string name="detail_pause">Приостановить</string>
+    <string name="detail_resume">Возобновить</string>
+    <string name="detail_mark_cancelled">Отметить отменённой</string>
+    <string name="detail_reactivate">Вернуть в активные</string>
+    <string name="detail_delete">Удалить</string>
+    <string name="detail_delete_title">Удалить подписку?</string>
+    <string name="detail_delete_message">«%1$s» будет удалена безвозвратно.</string>
+    <string name="detail_delete_confirm">Удалить</string>
+    <string name="detail_cancel">Отмена</string>
+
+    <!-- Stats -->
+    <string name="stats_title">Статистика</string>
+    <string name="stats_monthly">В месяц</string>
+    <string name="stats_yearly">В год</string>
+    <string name="stats_by_category">По категориям</string>
+    <string name="stats_per_month">в месяц</string>
+    <string name="stats_per_year">в год</string>
+    <string name="stats_no_active">Нет активных подписок</string>
+    <string name="stats_forecast">Ближайшие 6 месяцев</string>
+    <string name="stats_forecast_note">Платежи по календарным месяцам, в %1$s</string>
+    <string name="stats_thousand_suffix">к</string>
+    <string name="stats_by_currency">По валютам</string>
+    <string name="stats_most_expensive">Самые дорогие</string>
+    <string name="stats_prev_month">Предыдущий месяц</string>
+    <string name="stats_next_month">Следующий месяц</string>
+    <string name="stats_month_total">Итого за месяц</string>
+    <string name="stats_tap_day">Нажмите на день, чтобы увидеть платежи</string>
+    <string name="stats_payments_on">Платежи: %1$s</string>
+    <string name="stats_no_payments_day">В этот день платежей нет</string>
+    <plurals name="stats_payments_count">
+        <item quantity="one">%d платёж</item>
+        <item quantity="few">%d платежа</item>
+        <item quantity="many">%d платежей</item>
+        <item quantity="other">%d платежа</item>
+    </plurals>
+    <string name="stats_empty_title">Пока нет данных</string>
+    <string name="stats_empty_message">Добавьте подписки, чтобы увидеть графики, прогноз и календарь платежей.</string>
+</resources>

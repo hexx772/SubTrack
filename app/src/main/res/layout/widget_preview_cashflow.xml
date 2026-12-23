@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_pv_bg_surface" android:orientation="vertical" android:padding="12dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="top" android:orientation="horizontal">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:maxLines="1" android:text="@string/widget_pv_balance_label" android:textColor="@color/wpv_on_surface_variant" android:textSize="12sp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:maxLines="1" android:text="@string/widget_pv_balance_value" android:textColor="@color/wpv_tertiary" android:textSize="22sp"/>
+</LinearLayout>
+<ImageView android:layout_width="66dp" android:layout_height="38dp" android:contentDescription="@null" android:scaleType="fitCenter" android:src="@drawable/widget_cat_loaf_calico"/>
+</LinearLayout>
+<FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+<FrameLayout android:layout_width="76dp" android:layout_height="76dp">
+<ImageView android:layout_width="76dp" android:layout_height="76dp" android:contentDescription="@null" android:scaleType="fitCenter" android:layout_gravity="center" android:src="@drawable/widget_pv_ring_flow"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:maxLines="1" android:layout_gravity="center" android:text="@string/widget_pv_pct" android:textColor="@color/wpv_on_surface" android:textSize="15sp"/>
+</FrameLayout>
+<FrameLayout android:layout_width="12dp" android:layout_height="1dp"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+<FrameLayout android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/widget_pv_oval_tertiary"/>
+<FrameLayout android:layout_width="5dp" android:layout_height="1dp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:text="@string/widget_came_in" android:textColor="@color/wpv_on_surface_variant" android:textSize="11sp"/>
+</LinearLayout>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:maxLines="1" android:text="@string/widget_pv_in" android:textColor="@color/wpv_on_surface" android:textSize="14sp"/>
+</LinearLayout>
+<FrameLayout android:layout_width="1dp" android:layout_height="10dp"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+<FrameLayout android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/widget_pv_oval_primary"/>
+<FrameLayout android:layout_width="5dp" android:layout_height="1dp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:maxLines="1" android:text="@string/widget_went_out" android:textColor="@color/wpv_on_surface_variant" android:textSize="11sp"/>
+</LinearLayout>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textStyle="bold" android:maxLines="1" android:text="@string/widget_pv_out" android:textColor="@color/wpv_on_surface" android:textSize="14sp"/>
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+<FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+</LinearLayout>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="wpv_container">#4334BF</color>
+    <color name="wpv_on_container">#E4DFFF</color>
+    <color name="wpv_primary">#C8BFFF</color>
+    <color name="wpv_on_primary">#2B1C9E</color>
+    <color name="wpv_secondary">#C8C3DC</color>
+    <color name="wpv_on_secondary">#302E41</color>
+    <color name="wpv_sec_container">#474459</color>
+    <color name="wpv_on_sec_container">#E4DFF9</color>
+    <color name="wpv_tertiary">#ECB8EF</color>
+    <color name="wpv_on_tertiary">#462149</color>
+    <color name="wpv_tert_container">#5F3761</color>
+    <color name="wpv_on_tert_container">#FFD6FC</color>
+    <color name="wpv_error">#FFB4AB</color>
+    <color name="wpv_err_container">#93000A</color>
+    <color name="wpv_on_err_container">#FFDAD6</color>
+    <color name="wpv_surface">#141318</color>
+    <color name="wpv_surface_variant">#47454F</color>
+    <color name="wpv_on_surface">#E5E1E9</color>
+    <color name="wpv_on_surface_variant">#C8C4D0</color>
+    <color name="wpv_outline">#928F99</color>
+</resources>

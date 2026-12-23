@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spend_nav">Траты</string>
+    <string name="spend_title">Траты</string>
+    <string name="spend_back">Назад</string>
+
+    <string name="spend_spent_in">Потрачено за %1$s</string>
+    <string name="spend_received_in">Получено за %1$s</string>
+    <string name="spend_expenses">Расходы</string>
+    <string name="spend_income">Доходы</string>
+    <string name="spend_all">Все</string>
+    <string name="spend_balance">Баланс</string>
+    <string name="spend_categories">Категории</string>
+    <string name="spend_by_day">По дням</string>
+    <string name="spend_others">Остальное</string>
+    <string name="spend_prev_month">Предыдущий месяц</string>
+    <string name="spend_next_month">Следующий месяц</string>
+    <plurals name="spend_tx_count">
+        <item quantity="one">%d операция</item>
+        <item quantity="few">%d операции</item>
+        <item quantity="many">%d операций</item>
+        <item quantity="other">%d операции</item>
+    </plurals>
+    <string name="spend_unconvertible">Нет курса для %1$s, не учтено в итогах</string>
+
+    <string name="spend_add">Добавить</string>
+    <string name="spend_add_expense">Расход</string>
+    <string name="spend_add_income">Доход</string>
+    <string name="spend_search">Поиск</string>
+    <string name="spend_search_hint">Магазин, заметка…</string>
+    <string name="spend_search_close">Закрыть поиск</string>
+    <string name="spend_search_clear">Очистить</string>
+    <string name="spend_no_results_title">Ничего не найдено</string>
+    <string name="spend_no_results_message">Попробуйте другое название или заметку.</string>
+
+    <string name="spend_empty_title">Пока нет операций</string>
+    <string name="spend_empty_message">SubTrack автоматически записывает покупки по карте и поступления из уведомлений банков. Операции можно добавить и вручную.</string>
+    <string name="spend_empty_month_title">В этом месяце пусто</string>
+    <string name="spend_empty_month_message">За этот период операций не записано.</string>
+    <string name="spend_access_off_title">Включите автоматический учёт</string>
+    <string name="spend_access_off_message">Разрешите доступ к уведомлениям, чтобы SubTrack читал уведомления банков и сам записывал траты. Текст не покидает устройство.</string>
+    <string name="spend_access_open">Открыть настройки доступа</string>
+    <string name="spend_tracking_off_message">Автоматическая запись выключена. Включите её в настройках или добавляйте операции вручную.</string>
+    <string name="spend_add_manual">Добавить вручную</string>
+
+    <string name="spend_day_today">Сегодня</string>
+    <string name="spend_day_yesterday">Вчера</string>
+    <string name="spend_row_subtitle">%1$s · %2$s</string>
+    <string name="spend_approx">≈ %1$s</string>
+
+    <string name="spend_new_expense">Новый расход</string>
+    <string name="spend_new_income">Новый доход</string>
+    <string name="spend_transaction">Операция</string>
+    <string name="spend_edit_title">Редактирование операции</string>
+    <string name="spend_edit">Изменить</string>
+    <string name="spend_amount">Сумма</string>
+    <string name="spend_currency">Валюта</string>
+    <string name="spend_merchant">Магазин или получатель</string>
+    <string name="spend_merchant_income">Источник</string>
+    <string name="spend_category">Категория</string>
+    <string name="spend_date">Дата</string>
+    <string name="spend_time">Время</string>
+    <string name="spend_note">Заметка</string>
+    <string name="spend_save">Сохранить</string>
+    <string name="spend_cancel">Отмена</string>
+    <string name="spend_ok">OK</string>
+    <string name="spend_delete">Удалить</string>
+    <string name="spend_delete_title">Удалить операцию?</string>
+    <string name="spend_delete_message">Это действие нельзя отменить.</string>
+    <string name="spend_invalid_amount">Введите сумму больше нуля</string>
+    <string name="spend_not_found">Операция не найдена</string>
+    <string name="spend_source_label">Запись</string>
+    <string name="spend_source_notification">Из уведомления · %1$s</string>
+    <string name="spend_source_notification_plain">Из уведомления</string>
+    <string name="spend_source_manual">Вручную</string>
+    <string name="spend_source_shared">Из присланного текста</string>
+    <string name="spend_linked_subscription">Связанная подписка</string>
+
+    <string name="spend_settings_section">Траты</string>
+    <string name="spend_settings_intro">SubTrack может записывать каждый расход по карте и каждое поступление из уведомлений вашего банка. Всё хранится только на этом устройстве.</string>
+    <string name="spend_settings_auto">Записывать автоматически</string>
+    <string name="spend_settings_auto_hint">Добавлять операции из уведомлений банков</string>
+    <string name="spend_settings_expenses">Учитывать расходы</string>
+    <string name="spend_settings_expenses_hint">Покупки, платежи, исходящие переводы</string>
+    <string name="spend_settings_income">Учитывать доходы</string>
+    <string name="spend_settings_income_hint">Зарплата, входящие переводы, кэшбэк, возвраты</string>
+    <string name="spend_settings_access">Доступ к уведомлениям</string>
+    <string name="spend_settings_access_granted">Разрешён</string>
+    <string name="spend_settings_access_missing">Не разрешён. Нажмите, чтобы открыть настройки системы</string>
+
+    <string name="spend_stats_subscriptions">Подписки</string>
+    <string name="spend_stats_spending">Траты</string>
+    <string name="spend_stats_trend">Последние 6 месяцев</string>
+    <string name="spend_stats_by_category">По категориям</string>
+    <string name="spend_stats_top_merchants">Топ мест</string>
+    <string name="spend_stats_this_month">Этот месяц</string>
+    <string name="spend_stats_empty_title">Трат пока нет</string>
+    <string name="spend_stats_empty_message">Статистика появится, когда будут записаны операции.</string>
+
+    <string name="spend_home_title">Траты за месяц</string>
+    <string name="spend_home_more">Подробнее</string>
+    <string name="spend_home_up">На %1$s больше, чем в прошлом месяце</string>
+    <string name="spend_home_down">На %1$s меньше, чем в прошлом месяце</string>
+    <string name="spend_home_same">Как в прошлом месяце</string>
+    <string name="spend_home_first">Первый месяц учёта</string>
+    <string name="spend_home_recent">Последние</string>
+    <string name="spend_home_empty">В этом месяце операций пока нет</string>
+
+    <string name="spend_cat_groceries">Продукты</string>
+    <string name="spend_cat_cafes">Кафе и рестораны</string>
+    <string name="spend_cat_transport">Транспорт</string>
+    <string name="spend_cat_taxi">Такси</string>
+    <string name="spend_cat_fuel">Топливо</string>
+    <string name="spend_cat_shopping">Покупки</string>
+    <string name="spend_cat_marketplaces">Маркетплейс</string>
+    <string name="spend_cat_health">Здоровье</string>
+    <string name="spend_cat_beauty">Красота</string>
+    <string name="spend_cat_entertainment">Развлечения</string>
+    <string name="spend_cat_subscriptions">Подписки</string>
+    <string name="spend_cat_mobile_internet">Связь и интернет</string>
+    <string name="spend_cat_utilities">ЖКХ</string>
+    <string name="spend_cat_travel">Путешествия</string>
+    <string name="spend_cat_education">Образование</string>
+    <string name="spend_cat_pets">Питомцы</string>
+    <string name="spend_cat_home">Дом</string>
+    <string name="spend_cat_gifts">Подарки</string>
+    <string name="spend_cat_transfers">Переводы</string>
+    <string name="spend_cat_cash">Наличные</string>
+    <string name="spend_cat_fees">Комиссии</string>
+    <string name="spend_cat_other">Прочее</string>
+    <string name="spend_cat_salary">Зарплата</string>
+    <string name="spend_cat_income_transfer">Входящий перевод</string>
+    <string name="spend_cat_cashback">Кэшбэк</string>
+    <string name="spend_cat_refund">Возврат</string>
+    <string name="spend_cat_income_other">Прочие доходы</string>
+
+    <!-- v3: операции без суммы -->
+    <string name="spend_no_amount">Сумма не указана</string>
+    <string name="spend_fill_amount">Указать сумму</string>
+    <string name="spend_fill_amount_title">Укажите сумму</string>
+    <plurals name="spend_needs_amount_banner">
+        <item quantity="one">%d операция без суммы — уточнить</item>
+        <item quantity="few">%d операции без суммы — уточнить</item>
+        <item quantity="many">%d операций без суммы — уточнить</item>
+        <item quantity="other">%d операции без суммы — уточнить</item>
+    </plurals>
+    <string name="spend_needs_amount_more">и ещё %d</string>
+
+    <!-- v4: promo filter, learned rules -->
+    <string name="spend_by_rule">по правилу</string>
+    <string name="spend_not_operation">Это не операция</string>
+    <string name="spend_not_operation_done">Готово. Похожие уведомления больше не будут записываться.</string>
+    <string name="spend_remember_for">Запомнить для «%1$s»</string>
+    <string name="spend_remember_hint">В следующий раз такая покупка запишется с этой суммой автоматически.</string>
+    <string name="spend_remembered">Запомнено: %1$s — %2$s</string>
+    <plurals name="spend_filled_more">
+        <item quantity="one">Заполнена ещё %d операция</item>
+        <item quantity="few">Заполнено ещё %d операции</item>
+        <item quantity="many">Заполнено ещё %d операций</item>
+        <item quantity="other">Заполнено ещё %d операции</item>
+    </plurals>
+    <string name="rules_amounts_title">Запомненные суммы</string>
+    <string name="rules_amounts_hint">Покупки без суммы в уведомлении записываются с сохранённой суммой</string>
+    <string name="rules_amounts_empty">Пока ничего не запомнено. Когда указываете сумму покупки, включите «Запомнить» — в следующий раз она запишется сама.</string>
+    <plurals name="rules_uses">
+        <item quantity="one">использовано %d раз</item>
+        <item quantity="few">использовано %d раза</item>
+        <item quantity="many">использовано %d раз</item>
+        <item quantity="other">использовано %d раза</item>
+    </plurals>
+    <string name="rules_delete_title">Удалить правило?</string>
+    <string name="rules_delete_amount_message">Для «%1$s» сумма будет снова запрашиваться.</string>
+    <string name="rules_ignored_title">Игнорируемые уведомления</string>
+    <string name="rules_ignored_hint">Уведомления, которые вы отметили как «не операция»</string>
+    <string name="rules_ignored_empty">Ничего не игнорируется. Нажмите и удерживайте операцию и выберите «Это не операция», чтобы научить SubTrack.</string>
+    <string name="rules_ignored_unnamed">Уведомление</string>
+</resources>

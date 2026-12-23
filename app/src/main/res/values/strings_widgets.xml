@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="widget_monthly_name">Monthly total</string>
+    <string name="widget_monthly_desc">Your total monthly subscription spending.</string>
+    <string name="widget_upcoming_name">Upcoming payments</string>
+    <string name="widget_upcoming_desc">A list of your next subscription payments.</string>
+    <string name="widget_next_name">Next payment</string>
+    <string name="widget_next_desc">The subscription that renews next.</string>
+
+    <string name="widget_per_month">Per month</string>
+    <string name="widget_per_year_active">≈ %1$s per year · %2$d active</string>
+    <string name="widget_next_line">Next: %1$s · %2$s</string>
+    <string name="widget_upcoming_title">Upcoming</string>
+    <string name="widget_total_month">Total per month: %1$s</string>
+    <string name="widget_empty_upcoming">No upcoming payments</string>
+    <string name="widget_add_subscription">Add subscription</string>
+    <string name="widget_add_cd">Add subscription</string>
+    <string name="widget_next_empty">No active subscriptions</string>
+    <string name="widget_today">Today</string>
+    <string name="widget_tomorrow">Tomorrow</string>
+    <string name="widget_today_lower">today</string>
+    <string name="widget_tomorrow_lower">tomorrow</string>
+    <string name="widget_overdue">Overdue</string>
+
+    <plurals name="widget_days_left">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <plurals name="widget_in_days">
+        <item quantity="one">in %d day</item>
+        <item quantity="other">in %d days</item>
+    </plurals>
+
+    <!-- Widget picker previews -->
+    <string name="widget_preview_total">$128.50</string>
+    <string name="widget_preview_year_line">≈ $1,542 per year · 9 subscriptions</string>
+    <string name="widget_preview_year_short">≈ $1,542 per year</string>
+    <string name="widget_preview_letter">N</string>
+    <string name="widget_preview_letter2">S</string>
+    <string name="widget_preview_letter3">Y</string>
+    <string name="widget_preview_name">Netflix</string>
+    <string name="widget_preview_name2">Spotify</string>
+    <string name="widget_preview_name3">YouTube Premium</string>
+    <string name="widget_preview_days">3 days</string>
+    <string name="widget_preview_in_days">in 3 days · 4 Dec</string>
+    <string name="widget_preview_in_days2">in 8 days · 9 Dec</string>
+    <string name="widget_preview_in_days3">in 14 days · 15 Dec</string>
+    <string name="widget_preview_amount">$15.49</string>
+    <string name="widget_preview_amount2">$9.99</string>
+    <string name="widget_preview_amount3">$13.99</string>
+
+    <string name="widget_preview_subs">9 subscriptions</string>
+    <string name="widget_preview_in_days_short">in 3 days</string>
+    <string name="widget_preview_in_days_short2">in 8 days</string>
+
+    <!-- Widget settings -->
+    <string name="widget_per_year_subs">≈ %1$s per year · %2$s</string>
+    <plurals name="widget_subs_count">
+        <item quantity="one">%d subscription</item>
+        <item quantity="other">%d subscriptions</item>
+    </plurals>
+    <string name="widget_per_year_only">≈ %1$s per year</string>
+    <string name="widget_active_n">%d active</string>
+    <string name="widget_config_title">Widget settings</string>
+    <string name="widget_config_cat">Cat</string>
+    <string name="widget_config_bg">Background</string>
+    <string name="widget_config_done">Done</string>
+    <string name="widget_cat_none">No cat</string>
+    <string name="widget_cat_calico">Calico</string>
+    <string name="widget_cat_black">Black</string>
+    <string name="widget_cat_ginger">Ginger</string>
+    <string name="widget_cat_grey">Grey</string>
+    <string name="widget_cat_loaf_calico">Calico</string>
+    <string name="widget_cat_loaf_black">Black</string>
+    <string name="widget_cat_loaf_ginger">Ginger</string>
+    <string name="widget_cat_loaf_grey">Grey</string>
+    <string name="widget_cat_group_lying">Lying</string>
+    <string name="widget_cat_group_sitting">Sitting</string>
+    <string name="widget_bg_tonal">Tonal</string>
+    <string name="widget_bg_surface">Surface</string>
+    <string name="widget_bg_soft">Soft</string>
+    <string name="widget_preview_date">4 Dec</string>
+
+    <!-- Spending widgets -->
+    <string name="widget_spend_month_name">Spending this month</string>
+    <string name="widget_spend_month_desc">Spending this month, change and today.</string>
+    <string name="widget_cashflow_name">Income and expenses</string>
+    <string name="widget_cashflow_desc">What came in, what went out and the balance of the month.</string>
+    <string name="widget_recent_name">Recent transactions</string>
+    <string name="widget_recent_desc">The latest operations with quick add buttons.</string>
+    <string name="widget_categories_name">Categories</string>
+    <string name="widget_categories_desc">Top spending categories of the month.</string>
+
+    <string name="widget_spent_in">Spent in %1$s</string>
+    <string name="widget_spent_short">Spent</string>
+    <string name="widget_today_spent">Today: %1$s</string>
+    <string name="widget_delta_vs">%1$s %2$d%% vs %3$s</string>
+    <string name="widget_delta_short">%1$s %2$d%%</string>
+    <string name="widget_delta_flat">No change vs %1$s</string>
+    <string name="widget_came_in">Came in</string>
+    <string name="widget_went_out">Went out</string>
+    <string name="widget_balance_month">Month balance</string>
+    <string name="widget_balance">Balance</string>
+    <string name="widget_income_off">Income is not tracked</string>
+    <string name="widget_recent_title">Recent transactions</string>
+    <string name="widget_recent_title_short">Operations</string>
+    <string name="widget_recent_empty">Transactions will appear automatically from bank notifications</string>
+    <string name="widget_add_expense_cd">Add expense</string>
+    <string name="widget_add_income_cd">Add income</string>
+    <string name="widget_yesterday">yesterday</string>
+    <string name="widget_categories_title">Where the money went · %1$s</string>
+    <string name="widget_categories_short">Categories</string>
+    <string name="widget_categories_empty">No spending yet this month</string>
+    <string name="widget_total_label">Total</string>
+
+    <string-array name="widget_months_nom">
+        <item>January</item><item>February</item><item>March</item><item>April</item><item>May</item><item>June</item>
+        <item>July</item><item>August</item><item>September</item><item>October</item><item>November</item><item>December</item>
+    </string-array>
+    <string-array name="widget_months_prep">
+        <item>January</item><item>February</item><item>March</item><item>April</item><item>May</item><item>June</item>
+        <item>July</item><item>August</item><item>September</item><item>October</item><item>November</item><item>December</item>
+    </string-array>
+    <string-array name="widget_months_dat">
+        <item>January</item><item>February</item><item>March</item><item>April</item><item>May</item><item>June</item>
+        <item>July</item><item>August</item><item>September</item><item>October</item><item>November</item><item>December</item>
+    </string-array>
+
+    <string name="widget_pv_spend_label">Spent in December</string>
+    <string name="widget_pv_spend_total">45 280 ₽</string>
+    <string name="widget_pv_spend_delta">▲ 12% vs November</string>
+    <string name="widget_pv_spend_today">Today: 1 250 ₽</string>
+    <string name="widget_pv_income_value">+85 120 ₽</string>
+    <string name="widget_pv_expense_value">−45 280 ₽</string>
+    <string name="widget_pv_balance_value">+39 840 ₽</string>
+    <string name="widget_pv_tx1_title">Pyaterochka</string>
+    <string name="widget_pv_tx1_sub">Groceries · 14:32</string>
+    <string name="widget_pv_tx1_amount">−1 250 ₽</string>
+    <string name="widget_pv_tx2_title">Cafe Coffee</string>
+    <string name="widget_pv_tx2_sub">Cafes · 12:05</string>
+    <string name="widget_pv_tx2_amount">−389 ₽</string>
+    <string name="widget_pv_tx3_title">Salary</string>
+    <string name="widget_pv_tx3_sub">Salary · 10:00</string>
+    <string name="widget_pv_tx3_amount">+85 000 ₽</string>
+    <string name="widget_pv_cat1">Groceries</string>
+    <string name="widget_pv_cat1_amount">12 400 ₽</string>
+    <string name="widget_pv_cat2">Cafes</string>
+    <string name="widget_pv_cat2_amount">6 200 ₽</string>
+    <string name="widget_pv_cat3">Other</string>
+    <string name="widget_pv_cat3_amount">3 980 ₽</string>
+    <string name="widget_pv_cat_title">Where the money went · December</string>
+
+    <!-- Spending today -->
+    <string name="widget_spend_today_name">Spending today</string>
+    <string name="widget_spend_today_desc">Spending today, the latest operation and a 7-day trend.</string>
+    <string name="widget_yesterday_cap">Yesterday</string>
+    <plurals name="widget_ops_count">
+        <item quantity="one">%d operation</item>
+        <item quantity="other">%d operations</item>
+    </plurals>
+    <plurals name="widget_days_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">day</item>
+        <item quantity="other">days</item>
+    </plurals>
+    <string name="widget_today_last">last: %1$s %2$s</string>
+    <string name="widget_today_none">No spending today</string>
+    <string name="widget_no_amount">%d without amount</string>
+    <string name="widget_week_label">Last 7 days</string>
+    <string name="widget_pv_today_total">1 250 ₽</string>
+    <string name="widget_pv_today_ops">3 operations</string>
+    <string name="widget_pv_today_last">last: Pyaterochka 14:32</string>
+    <string name="widget_pv_today_date">Wed, 2 Dec</string>
+    <string name="widget_pv_today_week">7 days · 8 940 ₽</string>
+    <string name="widget_pv_ring_num">3</string>
+    <string name="widget_pv_ring_unit">days</string>
+
+    <string name="widget_pv_tile_day1">4</string>
+    <string name="widget_pv_tile_day2">9</string>
+    <string name="widget_pv_tile_mon">dec</string>
+    <string name="widget_pv_cat4">Taxi</string>
+    <string name="widget_pv_cat4_amount">2 150 ₽</string>
+    <string name="widget_pv_delta_chip">▲ 12%</string>
+    <string name="widget_until">Until %1$s</string>
+    <string name="widget_days_of">%1$d of %2$d days</string>
+    <string name="widget_pv_until">Until 15 Dec</string>
+    <string name="widget_pv_days_of">27 of 30 days</string>
+    <string name="widget_pv_card">•• 1234</string>
+    <string name="widget_pv_chip_date">4 Dec · in 3 days</string>
+    <string name="widget_pv_cycle">monthly</string>
+    <string name="widget_pv_more">+3</string>
+    <string name="widget_pv_chip_total">$39.47</string>
+    <string name="widget_pv_sub_in_days">in 3 days</string>
+    <string name="widget_pv_tile_day3">12</string>
+    <string name="widget_preview_in_days_short3">in 11 days</string>
+    <string name="widget_spent_for">Spending · %1$s</string>
+    <string name="widget_heat_less">less</string>
+    <string name="widget_heat_more">more</string>
+    <string name="widget_heat_today">today outlined</string>
+    <plurals name="widget_weeks_n">
+        <item quantity="one">%d week</item>
+        <item quantity="other">%d weeks</item>
+    </plurals>
+    <string name="widget_last_at">Last · %1$s</string>
+    <plurals name="widget_ops_days">
+        <item quantity="one">%1$d in %2$d day</item>
+        <item quantity="other">%1$d in %2$d days</item>
+    </plurals>
+    <string name="widget_ops_title">Operations</string>
+    <string name="widget_balance_cap">Balance</string>
+    <string name="widget_pv_spent_for">Spending · December</string>
+    <string name="widget_pv_balance_label">Balance · December</string>
+    <string name="widget_pv_pct">95%</string>
+    <string name="widget_pv_ops_chip">4 in 2 days</string>
+    <string name="widget_pv_in">+85 120 ₽</string>
+    <string name="widget_pv_out">−4 495 ₽</string>
+    <string name="widget_pv_last_at">Last · 14:32</string>
+    <string name="widget_pv_day_sum1">−1 479 ₽</string>
+    <string name="widget_pv_day_sum2">+85 000 ₽</string>
+    <string name="widget_pv_cat_label">Categories · December</string>
+    <string name="widget_pv_cat_total">22 580 ₽</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="year_title">Итог года</string>
+    <string name="year_back">Назад</string>
+    <string name="year_forecast_label">Подписки за год — прогноз</string>
+    <string name="year_monthly_average">в среднем %1$s в месяц</string>
+    <string name="year_paid_label">Фактически оплачено в %1$d</string>
+    <string name="year_paid_none">Списаний по подпискам пока не записано</string>
+    <string name="year_spent_label">Все расходы за %1$d</string>
+    <string name="year_top">Самые дорогие за год</string>
+    <string name="year_per_year">%1$s в год</string>
+    <string name="year_empty_title">Пока нечего подводить</string>
+    <string name="year_empty_message">Добавьте подписку, чтобы увидеть, сколько она стоит за год.</string>
+    <string name="year_unconvertible">Нет курса для %1$s, в суммы не входит</string>
+    <plurals name="year_paid_count">
+        <item quantity="one">%d списание</item>
+        <item quantity="few">%d списания</item>
+        <item quantity="many">%d списаний</item>
+        <item quantity="other">%d списания</item>
+    </plurals>
+</resources>
