@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="source_channel">Новые источники трат</string>
+    <string name="source_title">Банки и источники</string>
+    <string name="source_settings_hint">Из каких приложений записывать траты</string>
+    <string name="source_sms_wallets">SMS и кошельки</string>
+    <string name="source_add">Добавить приложение</string>
+    <string name="source_search">Поиск приложений</string>
+    <string name="source_none">Известных банков не найдено. Добавьте свой.</string>
+    <string name="source_added_title">Записываю траты из %1$s</string>
+    <string name="source_added_text">«Не учитывать» выключит приложение и удалит записанное из него.</string>
+    <string name="source_dont_count">Не учитывать</string>
+    <string name="source_access_banner">Нет доступа к уведомлениям: траты не записываются</string>
+    <string name="source_diag_title">Нераспознанные сообщения</string>
+    <string name="source_diag_hint">Хранить последние 20 на телефоне 7 дней</string>
+    <string name="source_diag_empty">Пока пусто</string>
+    <string name="source_reason_no_operation">Не распознана операция</string>
+    <string name="source_reason_no_amount">Нет суммы</string>
+    <string name="source_reason_ad">Похоже на рекламу</string>
+    <string name="source_reason_not_completed">Операция не прошла</string>
+    <string name="source_share">Поделиться примером</string>
+    <string name="source_share_title">Будет отправлен этот текст</string>
+    <string name="source_share_send">Поделиться</string>
+</resources>

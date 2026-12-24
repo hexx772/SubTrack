@@ -26,6 +26,7 @@ import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.DarkMode
@@ -91,7 +92,12 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(onOpenDetected: () -> Unit, onOpenAmountRules: () -> Unit = {}, onOpenIgnoredRules: () -> Unit = {}) {
+fun SettingsScreen(
+    onOpenDetected: () -> Unit,
+    onOpenAmountRules: () -> Unit = {},
+    onOpenIgnoredRules: () -> Unit = {},
+    onOpenSources: () -> Unit = {},
+) {
     val vm = appViewModel { SettingsViewModel(it) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -276,6 +282,13 @@ fun SettingsScreen(onOpenDetected: () -> Unit, onOpenAmountRules: () -> Unit = {
                     subtitle = stringResource(R.string.spend_settings_auto_hint),
                     onClick = { vm.setSpendingTracking(!s.spendingTrackingEnabled) },
                     trailing = { Switch(checked = s.spendingTrackingEnabled, onCheckedChange = vm::setSpendingTracking) },
+                )
+                SettingsItem(
+                    icon = Icons.Filled.AccountBalance,
+                    title = stringResource(R.string.source_title),
+                    subtitle = stringResource(R.string.source_settings_hint),
+                    onClick = onOpenSources,
+                    trailing = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null) },
                 )
                 SettingsItem(
                     icon = Icons.Filled.ArrowUpward,

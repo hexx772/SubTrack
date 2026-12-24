@@ -89,8 +89,54 @@
           NotificationListenerService only receives notifications from packages visible to the app
           (Android 11+ package visibility). Bank, wallet, store, mail and SMS apps must be listed here
           (or matched by the intents below), otherwise payment notifications never reach the detector.
-          Keep in sync with detection/PaymentSources.kt.
+          Any bank may be the user's bank, so every app with a launcher icon is made visible.
         -->
+        <package android:name="kz.tsb.app24" />
+        <package android:name="kz.kkb.homebank" />
+        <package android:name="kz.halyk.onlinebank" />
+        <package android:name="kz.forte.bank" />
+        <package android:name="kz.bcc.starbanking" />
+        <package android:name="ffinbank.MyFreedom" />
+        <package android:name="kz.sdk.hcsbk.otbasy_mobile" />
+        <package android:name="kz.berekebank.mobile.app" />
+        <package android:name="kz.eubank.smartbank" />
+        <package android:name="kz.home.capp" />
+        <package android:name="kz.rbk.individual" />
+        <package android:name="kz.altyn.portalmobile" />
+        <package android:name="kz.nurbank.app" />
+        <package android:name="kz.bnk.app" />
+        <package android:name="com.maanavan.mb_kyrgyzstan" />
+        <package android:name="kg.bta.mobilebank2" />
+        <package android:name="kg.optima.mobile.compose.efr.prod" />
+        <package android:name="kz.optimabank.optima24" />
+        <package android:name="air.com.ssdsoftwaresolutions.clickuz" />
+        <package android:name="uz.dida.payme" />
+        <package android:name="uz.kapitalbank.android" />
+        <package android:name="uz.hamkorbank.mobile" />
+        <package android:name="ge.space.app.uzbekistan" />
+        <package android:name="by.softclub.belarusbank" />
+        <package android:name="com.mobicon.mbank2.belarusbank" />
+        <package android:name="by.st.priormobile" />
+        <package android:name="az.kapitalbank.mbanking" />
+        <package android:name="iba.mobilbank" />
+        <package android:name="am.ameriabank.online.MobileBank" />
+        <package android:name="com.banqr.ameriabank" />
+        <package android:name="ge.bog.mobilebank" />
+        <package android:name="com.icomvision.bsc.tbc" />
+        <package android:name="com.garanti.cepsubesi" />
+        <package android:name="com.pozitron.iscep" />
+        <package android:name="com.akbank.android.apps.akbank_direkt" />
+        <package android:name="com.ykb.android" />
+        <package android:name="com.ziraat.ziraatmobil" />
+        <package android:name="ua.raiffeisen.myraif" />
+        <package android:name="com.fuib.android.spot.online" />
+        <package android:name="ua.oschadbank.flumo" />
+        <package android:name="ua.alfabank.mobile.android" />
+        <package android:name="ua.otpbank.android" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
         <package android:name="ru.sberbankmobile" />
         <package android:name="ru.sberbankmobile.alpha" />
         <package android:name="com.idamob.tinkoff.android" />
@@ -298,6 +344,10 @@
 
         <receiver
             android:name=".work.ReminderActionReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".detection.SourceOffReceiver"
             android:exported="false" />
 
         <receiver

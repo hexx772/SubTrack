@@ -15,6 +15,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class AddTransactionRoute(val type: String = "EXPENSE")
 @Serializable data object AmountRulesRoute
 @Serializable data object IgnoredRulesRoute
+@Serializable data object SourcesRoute
 @Serializable data object DebtsRoute
 @Serializable data class DebtPersonRoute(val personId: Long)
 @Serializable data class SplitRoute(val transactionId: Long = 0, val splitId: Long = 0)

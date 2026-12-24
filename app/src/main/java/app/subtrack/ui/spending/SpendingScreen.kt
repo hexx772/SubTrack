@@ -256,12 +256,19 @@ private fun SpendingContent(
         ) {
             if (!ready.isSearch && !searching) {
                 item(key = "month", contentType = "month") {
-                    MonthSwitcher(
-                        month = ready.month,
-                        delta = ready.monthDelta,
-                        canGoNext = ready.canGoNext,
-                        onShift = onShiftMonth,
-                    )
+                    Column {
+                        // Without access nothing is recorded; the empty state says so itself. Part of this item, so
+                        // the banner cannot end up scrolled off above the month.
+                        if (!accessGranted && ready.autoEnabled && ready.groups.isNotEmpty()) {
+                            AccessBanner(onOpenAccessSettings, Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+                        }
+                        MonthSwitcher(
+                            month = ready.month,
+                            delta = ready.monthDelta,
+                            canGoNext = ready.canGoNext,
+                            onShift = onShiftMonth,
+                        )
+                    }
                 }
                 if (ready.needsAmount.isNotEmpty()) {
                     item(key = "needs_amount", contentType = "banner") {
@@ -365,6 +372,30 @@ private fun SpendingMenu(onOpenDebts: () -> Unit, onNewSplit: () -> Unit) {
                     onNewSplit()
                 },
             )
+        }
+    }
+}
+
+// ---------------------------------------------------------------- notification access missing or revoked
+
+@Composable
+private fun AccessBanner(onOpen: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(
+        onClick = onOpen,
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.errorContainer,
+        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.NotificationsActive, contentDescription = null)
+            Spacer(Modifier.width(12.dp))
+            Text(
+                stringResource(R.string.source_access_banner),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.weight(1f),
+            )
+            Icon(Icons.Filled.ChevronRight, contentDescription = null)
         }
     }
 }

@@ -8,8 +8,10 @@ object TransactionHash {
 
     fun normalizeText(text: String): String = text.lowercase().replace('ё', 'е').replace(SPACES, " ").trim()
 
-    fun compute(text: String, sourcePackage: String, timestampMillis: Long): String {
-        val input = normalizeText(text) + "|" + sourcePackage + "|" + (timestampMillis / 60_000L)
+    /** [notificationKey] keeps two identical purchases posted as separate notifications apart. */
+    fun compute(text: String, sourcePackage: String, timestampMillis: Long, notificationKey: String = ""): String {
+        var input = normalizeText(text) + "|" + sourcePackage + "|" + (timestampMillis / 60_000L)
+        if (notificationKey.isNotEmpty()) input += "|$notificationKey"
         return MessageDigest.getInstance("SHA-256").digest(input.toByteArray(Charsets.UTF_8))
             .joinToString("") { "%02x".format(it) }
     }

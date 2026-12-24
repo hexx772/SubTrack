@@ -17,12 +17,16 @@ import androidx.core.content.ContextCompat
 import app.subtrack.MainActivity
 import app.subtrack.R
 import app.subtrack.detection.AmountReplyReceiver
+import app.subtrack.detection.SourceOffReceiver
 
 object NotificationHelper {
     const val CHANNEL_REMINDERS = "reminders"
     const val CHANNEL_DETECTION = "detection"
     const val CHANNEL_SPENDING_AMOUNT = "spending_amount"
 
+    const val CHANNEL_SOURCES = "sources"
+
+    private const val TAG_SOURCE = "source"
     private const val TAG_REMINDER = "reminder"
     private const val TAG_DETECTED = "detected"
     private const val TAG_AMOUNT = "amount"
@@ -46,6 +50,11 @@ object NotificationHelper {
             NotificationChannelCompat.Builder(CHANNEL_SPENDING_AMOUNT, NotificationManagerCompat.IMPORTANCE_LOW)
                 .setName(context.getString(R.string.notif_channel_amount))
                 .setDescription(context.getString(R.string.notif_channel_amount_desc))
+                .build(),
+        )
+        manager.createNotificationChannel(
+            NotificationChannelCompat.Builder(CHANNEL_SOURCES, NotificationManagerCompat.IMPORTANCE_LOW)
+                .setName(context.getString(R.string.source_channel))
                 .build(),
         )
     }
@@ -102,6 +111,31 @@ object NotificationHelper {
 
     fun cancelReminder(context: Context, subscriptionId: Long) {
         NotificationManagerCompat.from(context).cancel(TAG_REMINDER, subscriptionId.toInt())
+    }
+
+    /** "Recording spending from <App>", once per app, with "Don't count". Tapping opens Spending. */
+    fun postSourceAdded(context: Context, sourcePackage: String, appName: String) {
+        ensureChannels(context)
+        val open = openAppIntent(context, "source/$sourcePackage")
+            .putExtra(MainActivity.EXTRA_OPEN_SPENDING, true)
+        val off = Intent(context, SourceOffReceiver::class.java)
+            .setData(Uri.parse("subtrack://source/$sourcePackage"))
+            .putExtra(SourceOffReceiver.EXTRA_PACKAGE, sourcePackage)
+        val pending = PendingIntent.getBroadcast(
+            context, 0, off, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val notification = baseBuilder(
+            context, CHANNEL_SOURCES, context.getString(R.string.source_added_title, appName),
+            context.getString(R.string.source_added_text), open, sourcePackage.hashCode(),
+        )
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .addAction(R.drawable.ic_notification, context.getString(R.string.source_dont_count), pending)
+            .build()
+        notifySafely(context, TAG_SOURCE, sourcePackage.hashCode(), notification)
+    }
+
+    fun cancelSourceAdded(context: Context, sourcePackage: String) {
+        NotificationManagerCompat.from(context).cancel(TAG_SOURCE, sourcePackage.hashCode())
     }
 
     /** "New subscription detected"; tapping opens the Detected inbox. */

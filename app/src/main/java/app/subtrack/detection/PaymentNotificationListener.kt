@@ -59,9 +59,8 @@ class PaymentNotificationListener : NotificationListenerService() {
         val flags = notification.flags
         if (flags and Notification.FLAG_ONGOING_EVENT != 0) return
         if (flags and Notification.FLAG_GROUP_SUMMARY != 0) return
-        // v4: marketing channels / categories are never operations.
         val channelId = notification.channelId
-        if (NotificationMeta.isPromotional(channelId, notification.category)) return
+        val category = notification.category
 
         val extras = notification.extras ?: return
         val title = extras.getCharSequence(Notification.EXTRA_TITLE)?.toString()
@@ -83,13 +82,17 @@ class PaymentNotificationListener : NotificationListenerService() {
         if (candidateText.isBlank()) return
 
         val sourcePackage = sbn.packageName.orEmpty()
-        if (!PaymentSources.isWhitelisted(sourcePackage) && !ChargeParser.looksLikeCharge(candidateText)) return
+        if (!PaymentSources.isWhitelisted(sourcePackage) && !ChargeParser.looksLikeCharge(candidateText) &&
+            !ChargeParser.looksLikeTransaction(candidateText) && !ChargeParser.hasMoney(candidateText)
+        ) {
+            return
+        }
 
         val key = sbn.key
         ensureScope().launch {
             try {
                 process(
-                    sourcePackage, key, channelId, title, body, fields,
+                    sourcePackage, key, channelId, category, title, body, fields,
                     eventTime,
                 )
             } catch (e: CancellationException) {
@@ -125,6 +128,7 @@ class PaymentNotificationListener : NotificationListenerService() {
         sourcePackage: String,
         notificationKey: String?,
         channelId: String?,
+        category: String?,
         title: String?,
         body: String,
         fields: NotificationFields,
@@ -133,6 +137,18 @@ class PaymentNotificationListener : NotificationListenerService() {
         val container = applicationContext.appContainer
         val settings = container.settingsRepository.current()
 
+        // The user's choice about this app always wins.
+        val choice = container.sourceRepository.choice(sourcePackage)
+        if (choice != null && !choice.on) return
+        val known = SourceApps.isKnownBank(applicationContext, sourcePackage)
+        val records = choice?.on == true || known
+
+        // v4: marketing channels / categories are never operations.
+        if (NotificationMeta.isPromotional(channelId, category)) {
+            if (records) noteMiss(sourcePackage, postTime, fields, MissReason.AD)
+            return
+        }
+
         // v4: "this is not an operation" rules the user taught (package + channel + text shape).
         val shapeHash = NotificationShape.hash(fields.candidates().joinToString("\n"))
         if (shapeHash != null &&
@@ -140,9 +156,35 @@ class PaymentNotificationListener : NotificationListenerService() {
         ) return
 
         // Spending tracking (v2) is independent of subscription detection; a failure here must not block the latter.
-        if (settings.spendingTrackingEnabled && PaymentSources.isTransactionSource(sourcePackage)) {
+        if (settings.spendingTrackingEnabled) {
             try {
-                recordTransaction(sourcePackage, notificationKey, channelId, shapeHash, fields, postTime, settings)
+                val eligible = choice == null && !known && SourceApps.mayBeBank(applicationContext, sourcePackage)
+                val chat = category == Notification.CATEGORY_MESSAGE || category == Notification.CATEGORY_EMAIL ||
+                    fields.messages.isNotEmpty()
+                when (SourcePolicy.action(choice, known, eligible)) {
+                    SourcePolicy.Action.RECORD -> {
+                        // An app that added itself keeps needing an operation word.
+                        val bare = !chat && choice?.auto != true &&
+                            SourceApps.allowsBare(applicationContext, sourcePackage)
+                        val recorded = recordTransaction(
+                            sourcePackage, notificationKey, channelId, shapeHash, fields, postTime, settings,
+                            bare = bare,
+                        )
+                        // A parsed operation that was not stored (type switched off) is not a parsing problem.
+                        if (!recorded && ChargeParser.parseTransaction(fields.legacyBody(), fields.title) == null) {
+                            val reason = MessageChecks.missReason(fields.candidates().joinToString("\n"))
+                            if (reason != null) noteMiss(sourcePackage, postTime, fields, reason)
+                        }
+                    }
+                    SourcePolicy.Action.AUTO_ADD ->
+                        if (!chat && MessageChecks.looksLikeBankOperation(fields)) {
+                            recordTransaction(
+                                sourcePackage, notificationKey, channelId, shapeHash, fields, postTime, settings,
+                                autoAdd = true,
+                            )
+                        }
+                    SourcePolicy.Action.SKIP -> Unit
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -197,6 +239,14 @@ class PaymentNotificationListener : NotificationListenerService() {
         NotificationHelper.postDetected(applicationContext, id, merchant, amountText)
     }
 
+    /** Keeps the message for the opt-in diagnostics list (a no-op while it is off). Never logged. */
+    private fun noteMiss(sourcePackage: String, time: Long, fields: NotificationFields, reason: MissReason) {
+        val text = fields.candidates().joinToString("\n")
+        // One-time codes and login notices are never kept.
+        if (MessageChecks.missReason(text) == null) return
+        applicationContext.appContainer.diagnostics.add(MissedMessage(sourcePackage, time, reason, text))
+    }
+
     /**
      * Resolves the notification into a money movement (v3 amount recovery, see [TransactionResolver]) and stores it
      * without raw text; duplicates are dropped by the repository. An amount-less purchase is stored with
@@ -211,7 +261,10 @@ class PaymentNotificationListener : NotificationListenerService() {
         fields: NotificationFields,
         postTime: Long,
         settings: AppSettings,
-    ) = txLock.withLock {
+        bare: Boolean = false,
+        /** Unknown app with a strong match: it joins the list, switched on, and the user is told once. */
+        autoAdd: Boolean = false,
+    ): Boolean = txLock.withLock {
         val container = applicationContext.appContainer
         val repo = container.transactionRepository
         val now = System.currentTimeMillis()
@@ -219,16 +272,16 @@ class PaymentNotificationListener : NotificationListenerService() {
 
         val rules = container.amountRuleRepository.amountRules()
         val resolution = resolver.resolve(
-            fields, sourcePackage, postTime, settings.trackExpenses, settings.trackIncome, rules,
+            fields, sourcePackage, postTime, settings.trackExpenses, settings.trackIncome, rules, bare = bare,
         )
         val pending = notificationKey?.let { PENDING[it] }
 
-        if (resolution is Resolution.None) return@withLock
+        if (resolution is Resolution.None) return@withLock false
 
         if (resolution is Resolution.NeedsAmount && pending != null &&
             sameMerchant(pending.merchant, resolution.merchant)
         ) {
-            return@withLock // the same notification, updated but still without an amount
+            return@withLock true // the same notification, updated but still without an amount
         }
 
         if (resolution is Resolution.Resolved && pending != null && notificationKey != null) {
@@ -239,7 +292,7 @@ class PaymentNotificationListener : NotificationListenerService() {
                 resolution.rule?.let { container.amountRuleRepository.markUsed(it.id) }
                 PENDING.remove(notificationKey)
                 NotificationHelper.cancelAmountPrompt(applicationContext, pending.id)
-                return@withLock
+                return@withLock true
             }
             PENDING.remove(notificationKey)
         }
@@ -262,7 +315,7 @@ class PaymentNotificationListener : NotificationListenerService() {
                 type = TxType.EXPENSE; amount = 0.0; currency = resolution.currencyHint ?: settings.baseCurrency
                 merchantOrNull = resolution.merchant; service = resolution.service; needsAmount = true
             }
-            Resolution.None -> return@withLock
+            Resolution.None -> return@withLock false
         }
 
         val merchant = merchantOrNull
@@ -290,29 +343,39 @@ class PaymentNotificationListener : NotificationListenerService() {
         }
         ruleHit?.category?.let { if (linked == null) category = it }
 
-        val id = repo.insertDetected(
-            Transaction(
-                type = type,
-                amount = amount,
-                currency = currency,
-                merchant = merchant,
-                category = category,
-                timestamp = postTime,
-                source = TxSource.NOTIFICATION,
-                sourceApp = sourcePackage,
-                subscriptionId = linked?.id,
-                rawHash = TransactionHash.compute(fullText, sourcePackage, postTime),
-                needsAmount = needsAmount,
-                sourceChannel = channelId?.take(CHANNEL_MAX),
-                shapeHash = shapeHash,
-                amountSource = amountSource,
-            ),
+        val tx = Transaction(
+            type = type,
+            amount = amount,
+            currency = currency,
+            merchant = merchant,
+            category = category,
+            timestamp = postTime,
+            source = TxSource.NOTIFICATION,
+            sourceApp = sourcePackage,
+            subscriptionId = linked?.id,
+            rawHash = TransactionHash.compute(fullText, sourcePackage, postTime, notificationKey.orEmpty()),
+            needsAmount = needsAmount,
+            sourceChannel = channelId?.take(CHANNEL_MAX),
+            shapeHash = shapeHash,
+            amountSource = amountSource,
         )
+        if (autoAdd) {
+            // Only what the message itself says: no guessed or remembered amounts for an app nobody vouched for.
+            if (needsAmount || amountSource != AmountSource.PARSED) return@withLock false
+            if (container.sourceRepository.autoAdd(sourcePackage, postTime)) {
+                NotificationHelper.postSourceAdded(
+                    applicationContext, sourcePackage, SourceApps.label(applicationContext, sourcePackage),
+                )
+            }
+        }
+        val generic = GENERIC_NAMES.mapTo(HashSet()) { getString(it) }
+        val id = repo.insertDetected(tx, notificationKey, generic)
         if (id != null && ruleHit != null) container.amountRuleRepository.markUsed(ruleHit.id)
         if (id != null && needsAmount) {
             if (notificationKey != null) PENDING[notificationKey] = Pending(id, merchant, now)
             NotificationHelper.postAmountPrompt(applicationContext, id, merchant, currency)
         }
+        true
     }
 
     private fun sameMerchant(a: String, b: String?): Boolean =
@@ -333,6 +396,7 @@ class PaymentNotificationListener : NotificationListenerService() {
     private class Pending(val id: Long, val merchant: String, val createdAt: Long)
 
     private companion object {
+        val GENERIC_NAMES = listOf(R.string.tx_default_expense, R.string.tx_default_income)
         const val RAW_TEXT_LIMIT = 300
         const val CHANNEL_MAX = 100
         const val PENDING_MS = 3L * 60 * 1000

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="source_channel">New spending sources</string>
+    <string name="source_title">Banks and sources</string>
+    <string name="source_settings_hint">Which apps are counted as banks</string>
+    <string name="source_sms_wallets">SMS and wallets</string>
+    <string name="source_add">Add app</string>
+    <string name="source_search">Search apps</string>
+    <string name="source_none">No known bank app is installed. Add yours.</string>
+    <string name="source_added_title">Recording spending from %1$s</string>
+    <string name="source_added_text">“Don’t count” switches the app off and removes what was recorded from it.</string>
+    <string name="source_dont_count">Don’t count</string>
+    <string name="source_access_banner">No notification access: nothing is recorded</string>
+    <string name="source_diag_title">Unrecognized messages</string>
+    <string name="source_diag_hint">Keep the last 20 on this phone for 7 days</string>
+    <string name="source_diag_empty">Nothing yet</string>
+    <string name="source_reason_no_operation">Operation not recognized</string>
+    <string name="source_reason_no_amount">No amount</string>
+    <string name="source_reason_ad">Looks like an ad</string>
+    <string name="source_reason_not_completed">Not completed</string>
+    <string name="source_share">Share a sample</string>
+    <string name="source_share_title">This text will be shared</string>
+    <string name="source_share_send">Share</string>
+</resources>

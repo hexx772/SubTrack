@@ -67,6 +67,7 @@ import app.subtrack.ui.onboarding.OnboardingScreen
 import app.subtrack.domain.model.TxType
 import app.subtrack.ui.settings.AmountRulesScreen
 import app.subtrack.ui.settings.IgnoredRulesScreen
+import app.subtrack.ui.sources.SourcesScreen
 import app.subtrack.ui.settings.SettingsScreen
 import app.subtrack.ui.spending.AddTransactionScreen
 import app.subtrack.ui.spending.SpendingScreen
@@ -287,7 +288,11 @@ fun AppNavHost(
                     onOpenDetected = { navController.navigate(DetectedRoute) },
                     onOpenAmountRules = { navController.navigate(AmountRulesRoute) },
                     onOpenIgnoredRules = { navController.navigate(IgnoredRulesRoute) },
+                    onOpenSources = { navController.navigate(SourcesRoute) },
                 )
+            }
+            composable<SourcesRoute> {
+                SourcesScreen(onBack = { navController.popBackStack() })
             }
             composable<AmountRulesRoute> {
                 AmountRulesScreen(onBack = { navController.popBackStack() })

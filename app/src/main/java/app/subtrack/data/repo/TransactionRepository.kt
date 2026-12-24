@@ -12,7 +12,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.YearMonth
 import java.time.ZoneId
-import app.subtrack.detection.TransactionDedupe
+import app.subtrack.detection.DetectedInserter
+import app.subtrack.detection.PrefsLedgerStore
+import app.subtrack.detection.ReportLedger
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -55,29 +57,45 @@ class TransactionRepository(private val context: Context, private val dao: Trans
     }
 
     /**
-     * Inserts an auto-detected transaction. Returns null when it is a duplicate: the same [Transaction.rawHash], or the
-     * same type + amount + currency already recorded from a notification within [CROSS_SOURCE_WINDOW_MS] (another app,
-     * e.g. SMS + bank push) / [SAME_APP_WINDOW_MS] (same app posting the same push twice across a minute boundary).
+     * Inserts an auto-detected transaction. Returns null when nothing new was added: a re-post, or a second source
+     * reporting an operation that is already recorded (see [DetectedInserter]). [notificationKey] tells a re-post of
+     * one notification from a second purchase; [genericNames] are default labels that match any merchant.
      */
-    suspend fun insertDetected(tx: Transaction): Long? = insertLock.withLock {
-        val hash = tx.rawHash
-        // Amount-less rows have nothing to compare by amount: only the unique rawHash guards them.
-        val similar = if (tx.needsAmount) emptyList() else dao.findSimilar(
+    suspend fun insertDetected(tx: Transaction, notificationKey: String?, genericNames: Set<String>): Long? =
+        insertLock.withLock {
+            val id = inserter.add(table, tx, notificationKey, genericNames)
+            if (id != null) WidgetUpdater.requestUpdate(context)
+            id
+        }
+
+    /**
+     * "Don't count this app": removes what was auto-recorded from [sourceApp] since [since]. An operation that another
+     * source (not in [blocked]) also reported stays and is handed over to that source.
+     */
+    suspend fun removeRecordedFrom(sourceApp: String, since: Long, blocked: Set<String>) = insertLock.withLock {
+        dao.recordedFrom(sourceApp, since).forEach { row ->
+            val other = inserter.ledger.sources(row.id).firstOrNull { it != sourceApp && it !in blocked }
+            if (other != null) dao.upsert(row.copy(sourceApp = other)) else splits.deleteTransaction(row.id)
+        }
+        WidgetUpdater.requestUpdate(context)
+    }
+
+    private val inserter = DetectedInserter(ReportLedger(PrefsLedgerStore(context)))
+
+    private val table = object : DetectedInserter.Table {
+        override suspend fun similar(tx: Transaction, window: Long): List<Transaction> = dao.findSimilar(
             type = tx.type.name,
             currency = tx.currency,
             amount = tx.amount,
-            from = tx.timestamp - CROSS_SOURCE_WINDOW_MS,
-            to = tx.timestamp + CROSS_SOURCE_WINDOW_MS,
-        )
-        val duplicate = similar.any { e ->
-            TransactionDedupe.isDuplicate(
-                e.timestamp, e.sourceApp, e.rawHash, e.merchant, e.shapeHash,
-                tx.timestamp, tx.sourceApp, hash, tx.merchant, tx.shapeHash,
-            )
+            from = tx.timestamp - window,
+            to = tx.timestamp + window,
+        ).map { it.toDomain() }
+
+        override suspend fun insert(tx: Transaction): Long = dao.insertIgnore(tx.copy(id = 0).toEntity())
+
+        override suspend fun update(tx: Transaction) {
+            dao.upsert(tx.toEntity())
         }
-        if (duplicate) return@withLock null
-        val id = dao.insertIgnore(tx.copy(id = 0).toEntity())
-        id.takeIf { it > 0 }?.also { WidgetUpdater.requestUpdate(context) }
     }
 
     suspend fun delete(id: Long) {
@@ -100,7 +118,6 @@ class TransactionRepository(private val context: Context, private val dao: Trans
     }
 
     private companion object {
-        const val CROSS_SOURCE_WINDOW_MS = 3L * 60 * 1000
         const val SEARCH_LIMIT = 500
     }
 }

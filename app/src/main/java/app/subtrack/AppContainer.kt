@@ -6,6 +6,8 @@ import app.subtrack.data.repo.AmountRuleRepository
 import app.subtrack.data.repo.DetectedChargeRepository
 import app.subtrack.data.repo.RatesRepository
 import app.subtrack.data.repo.SettingsRepository
+import app.subtrack.data.repo.SourceRepository
+import app.subtrack.detection.DiagnosticsStore
 import app.subtrack.data.repo.SplitRepository
 import app.subtrack.data.repo.SubscriptionRepository
 import app.subtrack.data.repo.TransactionRepository
@@ -26,6 +28,10 @@ class AppContainer(context: Context) {
         TransactionRepository(appContext, database.transactionDao(), database.splitDao())
     }
     val splitRepository: SplitRepository by lazy { SplitRepository(appContext, database.splitDao()) }
+    val sourceRepository: SourceRepository by lazy {
+        SourceRepository(settingsRepository)
+    }
+    val diagnostics: DiagnosticsStore by lazy { DiagnosticsStore.create(appContext) }
     val amountRuleRepository: AmountRuleRepository by lazy {
         AmountRuleRepository(appContext, database.amountRuleDao(), database.transactionDao())
     }

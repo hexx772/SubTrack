@@ -22,6 +22,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.Duration
+import app.subtrack.appContainer
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -40,6 +41,14 @@ class ReminderWorker(
             throw e
         } catch (e: Exception) {
             // Best effort; the next run tries again.
+        }
+        try {
+            // Retention of diagnostics messages.
+            applicationContext.appContainer.diagnostics.prune()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Best effort.
         }
         WidgetUpdater.requestUpdate(applicationContext)
         return Result.success()

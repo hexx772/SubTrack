@@ -78,9 +78,9 @@ object ChargeParser {
 
     private val SPACES = Regex("[\\u00A0\\u202F\\u2009\\u2007\\u2008\\u200A]")
 
-    private fun normalize(s: String): String = s.replace(SPACES, " ").trim()
+    private fun normalize(s: String): String = s.replace(SPACES, " ").replace("…", ". ").trim()
 
-    private fun fold(s: String): String = s.lowercase().replace('ё', 'е')
+    internal fun fold(s: String): String = PromoFilter.fold(s)
 
     private fun hasAny(text: String, words: List<String>): Boolean = words.any { it in text }
 
@@ -117,7 +117,7 @@ object ChargeParser {
 
     private val BALANCE_WORDS = listOf(
         "баланс", "доступно", "остаток", "остатк", "balance", "available", "avail.", "ост.",
-        "лимит", "limit", "комисс", "кэшбэк", "кешбэк", "cashback", "бонус",
+        "лимит", "limit", "комисс", "залиш", "калдык", "qoldiq", "balans", "qalıq", "bakiye", "кэшбэк", "кешбэк", "cashback", "бонус",
     )
 
     /** Generic ecosystem / bank names that must not count as a subscription without a hint. */
@@ -140,14 +140,14 @@ object ChargeParser {
 
     // ---------------------------------------------------------------- amounts
 
-    private const val SYMBOLS = "[₽\$€£₸₴₺₹¥₾֏]"
+    private const val SYMBOLS = "[₽\$€£₸₴₺₹¥₾֏₼]"
     private const val ISO_CODES =
-        "(?<![\\p{L}\\p{N}])(?:RUB|RUR|USD|EUR|GBP|KZT|UAH|BYN|TRY|INR|JPY|CNY|GEL|AMD|UZS|KGS|PLN|AED|CHF|CAD|AUD|BRL|KRW|RMB)(?![\\p{L}\\p{N}])"
-    private const val BR_WORD = "(?<![\\p{L}\\p{N}])(?:br|zł|zl)(?![\\p{L}\\p{N}])"
+        "(?<![\\p{L}\\p{N}])(?:RUB|RUR|USD|EUR|GBP|KZT|UAH|BYN|TRY|INR|JPY|CNY|GEL|AMD|UZS|KGS|PLN|AZN|AED|CHF|CAD|AUD|BRL|KRW|RMB)(?![\\p{L}\\p{N}])"
+    private const val BR_WORD = "(?<![\\p{L}\\p{N}])(?:br|zł|zl|tl)(?![\\p{L}\\p{N}])"
     private const val RU_WORDS =
-        "(?<![\\p{L}\\p{N}])(?:руб[а-я]*\\.?|р\\.?|тг\\.?|тенге|грн\\.?|гривн[а-я]*|сум|сом|юан[а-я]*)(?![\\p{L}\\p{N}])"
+        "(?<![\\p{L}\\p{N}])(?:руб[а-я]*\\.?|р\\.?|тг\\.?|тенге|грн\\.?|гривн[а-я]*|сум|сўм|so['ʻ’]m|сом|som|юан[а-я]*|манат|manat|man\\.|драм|դրամ|դր\\.?|лари|ლარი)(?![\\p{L}\\p{N}])"
     private const val NUM =
-        "(?<![\\d:])(?<!\\d[.,])(?:\\d{1,3}(?: \\d{3})+(?:[.,]\\d{1,2})?|\\d{1,3}(?:,\\d{3})+(?:\\.\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)(?!\\d)"
+        "(?<![\\d:])(?<!\\d[.,])(?:\\d{1,3}(?:\\.\\d{3})+(?:,\\d{1,2})?(?![.,]?\\d)|\\d{1,3}(?: \\d{3})+(?:[.,]\\d{1,2})?|\\d{1,3}(?:,\\d{3})+(?:\\.\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)(?!\\d)"
 
     private val PREFIX_FORM = Regex("($SYMBOLS|$ISO_CODES|$BR_WORD)\\s?($NUM)", RegexOption.IGNORE_CASE)
     // A suffix unit may be glued to the number ("299р"), so the "no letter/digit before" guard is dropped here.
@@ -155,6 +155,11 @@ object ChargeParser {
     private val SUFFIX_UNITS = "$SYMBOLS|$ISO_CODES|$BR_WORD|$RU_WORDS".replace(NO_LOOKBEHIND, "")
     private val SUFFIX_FORM = Regex("($NUM)\\s?($SUFFIX_UNITS)", RegexOption.IGNORE_CASE)
     private val THOUSANDS_COMMA = Regex("""\d{1,3}(,\d{3})+""")
+    private val THOUSANDS_DOT = Regex("""\d{1,3}(\.\d{3})+(,\d{1,2})?""")
+
+    /** A number as banks print it: unlike [parseNumber], "1.500" is one thousand five hundred. */
+    private fun parseMoney(raw: String): Double? =
+        parseNumber(if (THOUSANDS_DOT.matches(raw)) raw.replace(".", "") else raw)
 
     private data class Candidate(val start: Int, val end: Int, val amount: Double, val currency: String)
 
@@ -165,12 +170,12 @@ object ChargeParser {
         val candidates = ArrayList<Candidate>()
         for (m in PREFIX_FORM.findAll(full)) {
             val currency = currencyCode(m.groupValues[1], lower) ?: continue
-            val amount = parseNumber(m.groupValues[2]) ?: continue
+            val amount = parseMoney(m.groupValues[2]) ?: continue
             candidates += Candidate(m.range.first, m.range.last + 1, amount, currency)
         }
         for (m in SUFFIX_FORM.findAll(full)) {
             val currency = currencyCode(m.groupValues[2], lower) ?: continue
-            val amount = parseNumber(m.groupValues[1]) ?: continue
+            val amount = parseMoney(m.groupValues[1]) ?: continue
             candidates += Candidate(m.range.first, m.range.last + 1, amount, currency)
         }
         candidates.sortBy { it.start }
@@ -214,6 +219,12 @@ object ChargeParser {
             t == "₸" || t == "тг" || t == "тенге" -> "KZT"
             t == "₴" || t == "грн" || t.startsWith("гривн") -> "UAH"
             t == "br" -> "BYN"
+            t == "₼" || t == "man" || t == "manat" || t == "манат" -> "AZN"
+            t == "tl" -> "TRY"
+            t == "сўм" || (t.startsWith("so") && t.endsWith("m") && t.length == 4) -> "UZS"
+            t == "som" -> "KGS"
+            t == "драм" || t == "դրամ" || t == "դր" -> "AMD"
+            t == "лари" || t == "ლარი" -> "GEL"
             t == "₺" -> "TRY"
             t == "₹" -> "INR"
             t == "¥" -> if ("cny" in lower || "юан" in lower || "rmb" in lower) "CNY" else "JPY"
@@ -249,7 +260,7 @@ object ChargeParser {
     )
     private val NOT_A_MERCHANT = setOf(
         "RUB", "USD", "EUR", "GBP", "KZT", "UAH", "BYN", "TRY", "INR", "JPY", "CNY", "GEL", "AMD", "UZS", "KGS",
-        "PLN", "AED", "VISA", "MIR", "MASTERCARD", "MC", "SMS", "ATM", "OTP", "MCC", "NFC", "SBERBANK",
+        "PLN", "AED", "AZN", "MAN", "SOM", "VISA", "MIR", "MASTERCARD", "MC", "SMS", "ATM", "OTP", "MCC", "NFC", "SBERBANK",
         "TINKOFF", "ALFA", "VTB", "KASPI", "RAIFFEISEN",
     )
     private val CODE_LIKE = Regex("""^[A-Z0-9*\-]*\d[A-Z0-9*\-]*$""")
@@ -353,6 +364,76 @@ object ChargeParser {
         return ParsedTransaction(op.type, money.amount, money.currency, merchant, service)
     }
 
+    /** Any amount with a currency, balances included. */
+    fun hasMoney(text: String): Boolean {
+        val full = normalize(text)
+        return extractAmountPos(full, fold(full), emptyList()) != null
+    }
+
+    /** A one-time code. */
+    fun isCode(text: String): Boolean = OTP.containsMatchIn(fold(normalize(text)))
+
+    /** Declined, upcoming or internal operation. */
+    fun isIgnoredOperation(text: String): Boolean = hasAny(fold(normalize(text)), TX_IGNORE_WORDS)
+
+    // ---- bare "amount + merchant" (trusted bank apps only)
+
+    private val NOT_BARE = Regex(
+        """(?<![\p{L}])(?:за|от|до|на|всего|только|цена|стоимост\S*|скидк\S*|заказ\S*|долг\S*|задолж\S*|по|без|сч[её]т\S*|движени\S*|операци\S*|ваш\S*|минимальн\S*|тариф\S*|пакет\S*|балл\S*|курс\S*|лимит\S*|кредит\S*|from|only|for|off|price|order|limit)(?![\p{L}])""",
+    )
+
+    private val BARE_NOISE = Regex(
+        """(?iu)(?<![\p{L}])(?:с|со|по|with|from|using)\s+(?:карт\p{L}*|card)(?:[ \t]+[\p{L}\p{N}]+){0,3}[ \t]*[*•·]+[ \t]?\d{2,4}|(?<![\p{L}])(?:с|со)\s+карт\p{L}*[^\n]{0,30}$|(?<![\p{L}])(?:по\s+)?(?:карт\p{L}*|card|visa|mir|mc|mastercard|мир)?\s*[*•·]+\s?\d{2,4}|(?<![\p{L}])(?:with|карт\p{L}*|card)\s+(?:visa|mir|mastercard)?|(?<!\d)\d{1,2}:\d{2}(?::\d{2})?|\d{2}\.\d{2}(?:\.\d{2,4})?|(?<![\p{L}])(?:with|visa|mastercard)(?![\p{L}])""",
+    )
+
+    /**
+     * A message that is only an amount and who it went to ("−1 500 ₸" under the title "Magnum"), with no operation
+     * word. Only for sources the app trusts: a sign or a merchant is required, anything sentence-like is rejected.
+     */
+    fun parseBare(fields: NotificationFields): ParsedTransaction? {
+        val title = fields.title?.let { normalize(it) }.orEmpty()
+        val all = fields.candidates().joinToString("\n") { normalize(it) }
+        if (all.isBlank() || all.length > 160 || '?' in all) return null
+        val lower = fold(all)
+        if (OTP.containsMatchIn(lower) || hasAny(lower, TX_IGNORE_WORDS) || PromoFilter.isHardPromo(all)) return null
+        if (TX_AD.containsMatchIn(lower) || NOT_BARE.containsMatchIn(lower) || findOperation(lower) != null) return null
+
+        var found: Pair<String, Candidate>? = null
+        for (field in fields.candidates().map { normalize(it) }) {
+            val money = extractAmountPos(field, fold(field), TX_BALANCE_WORDS) ?: continue
+            val previous = found
+            if (previous == null) found = field to money
+            else if (money.amount != previous.second.amount) return null
+        }
+        val (field, money) = found ?: return null
+        val rest = field.substring(money.end)
+        if (extractAmountPos(rest, fold(rest), TX_BALANCE_WORDS) != null) return null
+
+        var before = field.substring(0, money.start).trimEnd()
+        val sign = before.lastOrNull()?.takeIf { it == '+' || it == '-' || it == '−' || it == '–' }
+        if (sign != null) before = before.dropLast(1)
+
+        var merchant: String? = null
+        var words = 0 // text on both sides of the amount is a sentence, not a name
+        for (part in listOf(before, rest)) {
+            var p = BALANCE_CUT.find(part)?.let { part.substring(0, it.range.first) } ?: part
+            p = BARE_NOISE.replace(p, " ").trim(' ', '.', ',', ';', ':', '|', '·', '•', '-', '–', '—', '\n')
+            if (p.isEmpty()) continue
+            if (p.length > 40 || p.split(' ', '\n').count { it.isNotBlank() } > 4) return null
+            if (++words > 1) return null
+            if (merchant == null) merchant = segmentToMerchant(p)?.let { cleanTxMerchant(it) }
+        }
+        // A shop name in the title may carry a number ("Magnum №5").
+        if (merchant == null && title != field) {
+            merchant = merchantFromField(title)
+                ?: merchantFromField(title.split(' ').filterNot { w -> w.any { it.isDigit() } }.joinToString(" "))
+        }
+        if (merchant == null && sign == null) return null
+        val type = if (sign == '+') TxType.INCOME else TxType.EXPENSE
+        val service = merchant?.let { ServiceCatalog.matchText(it)?.takeIf { s -> s.key !in AMBIGUOUS_SERVICES } }
+        return ParsedTransaction(type, money.amount, money.currency, merchant, service)
+    }
+
     // ---- v3: amount recovery helpers
 
     /**
@@ -431,7 +512,7 @@ object ChargeParser {
     data class ParsedBalance(val value: Double, val currency: String)
 
     private val BALANCE_LABEL = Regex(
-        """(?<![\p{L}])(?:баланс\S*|доступно|остаток|остатк\S*|қалдық\S*|қолжетімді|balance|available|avail\.?|ост\.)""",
+        """(?<![\p{L}])(?:баланс\S*|доступно|остаток|остатк\S*|қалдық\S*|қолжетімді|залиш\S*|калдык\S*|qoldiq|balans\S*|qalıq|bakiye|kullanılabilir|մնացորդ|ნაშთი|balance|available|avail\.?|ост\.)""",
         RegexOption.IGNORE_CASE,
     )
 
@@ -454,12 +535,12 @@ object ChargeParser {
         val found = ArrayList<Candidate>()
         for (m in PREFIX_FORM.findAll(window)) {
             val cur = currencyCode(m.groupValues[1], lower) ?: continue
-            val amount = parseNumber(m.groupValues[2]) ?: continue
+            val amount = parseMoney(m.groupValues[2]) ?: continue
             found += Candidate(m.range.first, m.range.last + 1, amount, cur)
         }
         for (m in SUFFIX_FORM.findAll(window)) {
             val cur = currencyCode(m.groupValues[2], lower) ?: continue
-            val amount = parseNumber(m.groupValues[1]) ?: continue
+            val amount = parseMoney(m.groupValues[1]) ?: continue
             found += Candidate(m.range.first, m.range.last + 1, amount, cur)
         }
         return found.minByOrNull { it.start }
@@ -524,18 +605,29 @@ object ChargeParser {
     // ---- tables (folded text)
 
     private val EXPENSE_OP = Regex(
-        """(?<![\p{L}])(?:покупка|покупку|оплата(?![\p{L}])|оплачен\S*|оплатил\S*|списание|списано|списан(?![\p{L}])|платеж(?![\p{L}])|снятие|снято|выдача наличных|расход(?![\p{L}])|перевод(?![\p{L}])|переведен\S*|отправил\S*|комисси\S*|purchase|spent|debited|withdrawal|withdrew|charged|sent|you paid|paid(?![\p{L}])|paid to|card payment|payment of|payment to|сатып алу|төлем(?![\p{L}])|аударым(?![\p{L}])|төленді)""",
+        """(?<![\p{L}])(?:покупка|покупку|оплата(?![\p{L}])|оплачен\S*|оплатил\S*|списание|списано|списан(?![\p{L}])|платеж(?![\p{L}])|снятие|снято|выдача наличных|расход(?![\p{L}])|перевод(?![\p{L}])|переведен\S*|отправил\S*|комисси\S*|purchase|spent|debited|withdrawal|withdrew|charged|sent|you paid|paid(?![\p{L}])|paid to|card payment|payment of|payment to|сатып алу|төлем(?![\p{L}])|аударым(?![\p{L}])|төленді""" +
+            """|payment(?=\s+(?:[$€£]|\d|(?:usd|eur|gbp|kzt|rub)(?![\p{L}])))|списали|потрачено|трата(?![\p{L}])|сняли|withdrawn|transaction of|transferred""" +
+            """|списання|переказ(?![\p{L}])|зняття|видача готівки|сплачено|аплата|спісанне|пакупка""" +
+            """|to['ʻ’]lov|xarid|yechildi|chiqim|o['ʻ’]tkazma|тўлов|харид|ечилди""" +
+            """|төлөм|которуу|чыгарылды|шегерілді""" +
+            """|ödəniş|ödənildi|məxaric|alış(?![\p{L}])|köçürmə|nağdlaşdırma""" +
+            """|harcama|ödeme|alışveriş|para çekme|çekilen|gönderilen""" +
+            """|գնում|վճարում|փոխանցում|կանխիկացում|გადახდა|შესყიდვა|გადარიცხვა|განაღდება)""",
     )
 
     private val INCOME_OP = Regex(
-        """(?<![\p{L}])(?:зачислен\S*|пополнен\S*|поступлен\S*|поступил\S*|входящ\S*\s+перевод|вам\s+перевел\S*|вам\s+отправил\S*|получен\S*\s+перевод|получил\S*\s+перевод|перевод\s+получен|перевод\s+от|зарплат\S*|аванс(?![\p{L}])|кэшбэк\S*|кешбэк\S*|кэшбек\S*|кешбек\S*|cashback|cash back|возврат\S*|вернул\S*|отмена\s+(?:покупки|оплаты|операции)|refund\S*|received|credited|deposit\S*|incoming|money back|salary|payroll|толықтыру\S*|толықтырылды|түсім(?![\p{L}])|түсті(?![\p{L}]))""",
+        """(?<![\p{L}])(?:зачислен\S*|пополнен\S*|поступлен\S*|поступил\S*|входящ\S*\s+перевод|вам\s+перевел\S*|вам\s+отправил\S*|получен\S*\s+перевод|получил\S*\s+перевод|перевод\s+получен|перевод\s+от|зарплат\S*|аванс(?![\p{L}])|кэшбэк\S*|кешбэк\S*|кэшбек\S*|кешбек\S*|cashback|cash back|возврат\S*|вернул\S*|отмена\s+(?:покупки|оплаты|операции)|refund\S*|received|credited|deposit\S*|incoming|money back|salary|payroll|толықтыру\S*|толықтырылды|түсім(?![\p{L}])|түсті(?![\p{L}])""" +
+            """|зарахуван\S*|поповнен\S*|надходжен\S*|повернен\S*|залічэнн\S*|залічан\S*""" +
+            """|kirim|tushum|to['ʻ’]ldiril\S*|кирим|тушум|киреше|толукталды|толуктоо""" +
+            """|mədaxil|daxil olan|daxil oldu|gelen|yatırıldı|yatan|para geldi|iade(?![\p{L}])""" +
+            """|մուտք|համալրում|ჩარიცხვა|ჩაირიცხა)""",
     )
 
     /** Sber style "Перевод 5000р от Иван И." – the sender follows the amount; outgoing "на ..." is excluded. */
     private val INCOME_TRANSFER_FORM = Regex("""(?<![\p{L}])перевод(?:(?!\sна\s)[^.\n]){0,40}?\sот\s+\p{L}""")
 
     private val PHONE_TOPUP = Regex(
-        """(?<![\p{L}])пополнени\S*\s+(?:мобильн\S*|телефон\S*|баланса\s+(?:телефона|номера)|счета\s+телефона)""",
+        """(?<![\p{L}])(?:пополнени|поповненн)\S*\s+(?:мобильн\S*|мобільн\S*|телефон\S*|баланса\s+(?:телефона|номера)|счета\s+телефона)""",
     )
 
     /** Declined / failed / upcoming / internal operations that must never become a transaction. */
@@ -546,10 +638,12 @@ object ChargeParser {
         "скоро спис", "завтра спис", "ожидает",
         "между своими", "между счетами", "между вашими", "накопительн", "копилк", "own accounts", "between your accounts",
         "перевод себе",
+        "відхилен", "відмов", "недостатньо", "буде списано", "між своїми", "між власними", "адхілен",
+        "rad etildi", "imtina", "uğursuz", "reddedil", "yetersiz", "başarısız", "kendi hesap", "уурсуз", "უარყოფ", "մերժվ",
     )
 
     private val TX_AD = Regex(
-        """(?<![\p{L}])(?:акци[яиюе]|промокод\S*|скидк\S*|предложени\S*|одобрен\S*|оформи(?![\p{L}])\S*|оформите|получите|только до|жмите|подробнее|реклам\S*|кредитн\S* лимит|рассрочк\S*|выгодн\S*|специальн\S*|приглаша\S*|успей\S*|дарим|розыгрыш|sale|promo|offer|discount|apply now|limited time|рекомендуем|до\s+\d[\d\s]*%|кредит\S*|ставк\S*|депозит\S*|рассрочк\S*|сыйақы\S*|несие\S*)""",
+        """(?<![\p{L}])(?:акци[яиюе]|промокод\S*|скидк\S*|предложени\S*|одобрен\S*|оформи(?![\p{L}])\S*|оформите|получите|только до|жмите|подробнее|реклам\S*|кредитн\S* лимит|рассрочк\S*|выгодн\S*|специальн\S*|приглаша\S*|успей\S*|дарим|розыгрыш|sale|promo|offer|discount|apply now|limited time|рекомендуем|до\s+\d[\d\s]*%|кредит\S*|ставк\S*|депозит\S*|рассрочк\S*|сыйақы\S*|несие\S*|акція(?![\p{L}])|знижк\S*|kampanya\S*|chegirma\S*|aksiya\S*|endirim\S*)""",
     )
 
     private val TX_BALANCE_HINTS = listOf("баланс", "доступно", "остаток", "balance", "available", "қалдық", "қолжетімді")
@@ -557,6 +651,7 @@ object ChargeParser {
     private val TX_BALANCE_WORDS = listOf(
         "баланс", "доступно", "остаток", "остатк", "balance", "available", "avail.", "ост.", "лимит", "limit",
         "қалдық", "қолжетімді",
+        "залиш", "калдык", "qoldiq", "balans", "qalıq", "bakiye", "kullanılabilir", "даступна", "астатак", "մնացորդ", "ნაშთი",
     )
 
     private val CARD_MASK = Regex("""\*\s?\d{3,4}|(?iu:карт\S*|card|счет|счёт|mir|visa|mc)\s?\d{4}""")
@@ -566,11 +661,11 @@ object ChargeParser {
     private val SEGMENT_SPLIT = Regex("""(?<!\s\p{Lu})[.,;!?|]\s+|\s*\n+\s*|\s+[|]\s+|\s[-–—]\s""")
 
     private val BALANCE_CUT = Regex(
-        """(?iu)(?<![\p{L}])(?:баланс|доступно|остаток|остат\S*|қалдық\S*|қолжетімді|balance|available|avail\S*|ост(?![\p{L}])|кэшбэк|кешбэк|cashback|комисси\S*|лимит|limit|сч[её]т|account)""",
+        """(?iu)(?<![\p{L}])(?:баланс|доступно|остаток|остат\S*|қалдық\S*|қолжетімді|залиш\S*|калдык\S*|qoldiq|balans\S*|qalıq|bakiye|kullanılabilir|մնացորդ|ნაშთი|balance|available|avail\S*|ост(?![\p{L}])|кэшбэк|кешбэк|cashback|комисси\S*|лимит|limit|сч[её]т|account)""",
     )
 
     private val LEADING_NOISE = Regex(
-        """^\s*(?:(?iu:mir|visa|mc|мир|maestro|mastercard|сч[её]т|счет|карта|карты|card)[\s\-*:]*\*?\d{2,4}|\*\d{2,4}|\d{1,2}:\d{2}(?::\d{2})?|\d{2}\.\d{2}(?:\.\d{2,4})?|(?iu:покупка|покупку|оплата|списание|платеж|платёж|перевод|purchase|payment|успешно|выполнена|выполнен|одобрена|sms|смс)(?![\p{L}])|(?iu:зачислен|пополнен|поступлен|поступил|входящ|зарплат|аванс|кэшбэк|кешбэк|кэшбек|возврат|снят|списан|оплачен|оплатил|получен|получил|переведен|комисси|расход|операци|spent|received|credited|charged|sent|paid|debited|purchase|withdrawal|deposit|refund|cashback|salary|payroll)\S*|(?iu:at|in|to|from|by|on|via|в|во|на|от|через|вы|вам|you|your)(?![\p{L}])|(?iu:за\s+(?:покупк\S*|оплат\S*|заказ\S*|подписк\S*|услуг\S*))(?![\p{L}])|[.,:;*\-–—…\s]+)""",
+        """^\s*(?:(?iu:mir|visa|mc|мир|maestro|mastercard|сч[её]т|счет|карта|карты|card)[\s\-*:]*\*?\d{2,4}|\*\d{2,4}|\d{1,2}:\d{2}(?::\d{2})?|\d{2}\.\d{2}(?:\.\d{2,4})?|(?iu:покупка|покупку|оплата|списание|платеж|платёж|перевод|purchase|payment|успешно|выполнена|выполнен|одобрена|sms|смс|списання|переказ|аплата|harcama|ödeme|alışveriş|yapıldı|xarid|to['ʻ’]lov|ödəniş|alış|сатып алу|төлөм|kart|karta|картка|картою|сума|гадахда|გადახდა|գնում|վճարում)(?![\p{L}])|(?iu:зачислен|пополнен|поступлен|поступил|входящ|зарплат|аванс|кэшбэк|кешбэк|кэшбек|возврат|снят|списан|оплачен|оплатил|получен|получил|переведен|комисси|расход|операци|spent|received|credited|charged|sent|paid|debited|purchase|withdrawal|deposit|refund|cashback|salary|payroll)\S*|(?iu:at|in|to|from|by|on|via|в|во|на|от|через|вы|вам|you|your)(?![\p{L}])|(?iu:за\s+(?:покупк\S*|оплат\S*|заказ\S*|подписк\S*|услуг\S*))(?![\p{L}])|[.,:;*\-–—…\s]+)""",
     )
 
     private val BEFORE_PREPOSITION = Regex("""(?iu)(?<![\p{L}])(?:в|at|to|from|от|by)\s+\S""")
@@ -579,7 +674,7 @@ object ChargeParser {
 
     private val BANK_OR_NOISE_NAMES = setOf(
         "сбербанк", "сбер", "sber", "sberbank", "alfabank", "alfa-bank", "raiffeisen", "gazprombank", "sovcombank", "pochtabank", "сбербанк онлайн", "т-банк", "т банк", "тинькофф", "tinkoff", "t-bank", "альфа-банк", "альфа банк",
-        "втб", "vtb", "halyk", "halyk bank", "халык", "jusan", "forte", "forte bank", "freedom", "freedom bank", "каспи", "kaspi pay", "kaspi.kz", "home credit", "bcc", "евразийский", "eurasian", "сбербанк онлайн", "озон банк", "ozon банк", "яндекс пэй", "яндекс банк", "kaspi", "kaspi gold", "карта", "счет", "счёт",
+        "втб", "vtb", "halyk", "halyk bank", "халык", "jusan", "forte", "forte bank", "freedom", "freedom bank", "каспи", "kaspi pay", "kaspi.kz", "home credit", "bcc", "евразийский", "eurasian", "сбербанк онлайн", "озон банк", "ozon банк", "яндекс пэй", "яндекс банк", "kaspi", "kaspi gold", "alatau city bank", "alatau city", "алатау сити банк", "алатау сити", "alatau", "jusan bank", "mbank", "click", "payme", "birbank", "garanti", "monobank", "privat24", "карта", "счет", "счёт",
         "баланс", "visa", "mir", "мир", "mastercard", "sms", "смс", "rub", "rur", "usd", "eur", "kzt", "успешно", "операция",
         "транзакция", "уведомление", "банк", "bank", "card", "account", "pay", "оплата", "покупка", "списание", "перевод",
     )

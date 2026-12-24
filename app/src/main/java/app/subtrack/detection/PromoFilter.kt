@@ -14,7 +14,12 @@ import java.security.MessageDigest
  */
 object PromoFilter {
 
-    fun fold(s: String): String = s.lowercase().replace('ё', 'е')
+    /** Lowercase, ё -> е; keeps the length (Turkish "İ" would otherwise become two chars). */
+    fun fold(s: String): String = s.replace('İ', 'I').lowercase().replace('ё', 'е')
+
+    fun isSecurity(full: String): Boolean = SECURITY.containsMatchIn(fold(full))
+
+    fun isNotDone(full: String): Boolean = NOT_DONE.containsMatchIn(fold(full))
 
     // ---------------------------------------------------------------- hard promo markers
 
@@ -38,6 +43,9 @@ object PromoFilter {
             """sale(?![\p{L}])""", """promo(?![\p{L}])""", """promotion\S*""", """discount\S*""", """apply now""",
             """limited time""", """win(?![\p{L}])""", """get up to""", """up to \d""", """download the app""",
             """update the app""", """subscribe to""", """join now""", """exclusive offer""", """special offer""",
+            // ua / uz / az / tr marketing
+            """акція(?![\p{L}])""", """знижк\S*""", """подарунок\S*""", """aksiya\S*""", """chegirma\S*""",
+            """endirim\S*""", """hədiyyə\S*""", """kampanya\S*""", """indirim\S*""", """hediye\S*""", """fırsat\S*""",
             // kz marketing
             """жеңілдік\S*""", """науқан\S*""", """сыйлық\S*""", """ұтыс\S*""", """қолданбаны жаңарт\S*""",
         ).joinToString("|") + ")",
@@ -56,6 +64,10 @@ object PromoFilter {
             """не удалось""", """failed""", """отказ\S*""", """не выполнен\S*""", """не прошла""", """не прошел""",
             """заблокирован\S*""", """blocked""", """rejected""", """отменен\S*\s+(?:платеж|оплата)\S*""",
             """жеткіліксіз""", """қабылданбады""", """қате""",
+            // ua / by / uz / az / ge / am / tr
+            """відхилен\S*""", """відмов\S*""", """недостатньо""", """буде списано""", """адхілен\S*""",
+            """rad etildi""", """mablag' yetarli emas""", """imtina""", """uğursuz""", """уурсуз""", """უარყოფ\S*""",
+            """մերժվ\S*""", """reddedil\S*""", """yetersiz""", """başarısız""", """gerçekleştirilemedi""",
         ).joinToString("|") + ")",
     )
 
@@ -68,6 +80,8 @@ object PromoFilter {
             """смена пароля""", """пароль""", """password""", """otp(?![\p{L}])""", """одноразов\S*""", """никому не \S+""",
             """код\s*[:\-]?\s*\d{4,8}""", """code\s*[:\-]?\s*\d{4,8}""", """код подтвержден\S*""",
             """verification code""", """security code""", """confirmation code""", """one-time""",
+            """şifre\S*""", """parol(?![\p{L}])""", """tasdiqlash kodi""", """təsdiq kodu""", """doğrulama kodu""",
+            """kodi?\s*[:\-]?\s*\d{4,8}""", """კოდი""", """կոդ""",
         ).joinToString("|") + ")",
     )
 
@@ -86,13 +100,13 @@ object PromoFilter {
     // ---------------------------------------------------------------- operation signals
 
     private val CARD_OR_ACCOUNT = Regex(
-        """[*•·]\s?\d{3,4}(?!\d)|(?iu:(?<![\p{L}])(?:карт\p{L}*|card|сч[её]т\p{L}*|account|mir|visa|mc|mastercard|maestro|мир|gold|kaspi gold|kaspi red)[\s\-*•·:]*\d{4})""",
+        """[*•·]\s?\d{3,4}(?!\d)|(?iu:(?<![\p{L}])(?:карт\p{L}*|картк\p{L}*|kart\p{L}*|karta|card|сч[её]т\p{L}*|account|mir|visa|mc|mastercard|maestro|мир|gold|kaspi gold|kaspi red)[\s\-*•·:]*\d{4})""",
     )
 
     private val CARD_WORD = Regex("""(?iu)(?<![\p{L}])(?:по\s+)?(?:карт\p{L}*|сч[её]т\p{L}*|card|account)(?![\p{L}])""")
 
     private val BALANCE_HINT = Regex(
-        """(?<![\p{L}])(?:баланс\S*|доступно|остаток|остатк\S*|ост\.|balance|available|avail\.?|қалдық\S*|қолжетімді)""",
+        """(?<![\p{L}])(?:баланс\S*|доступно|остаток|остатк\S*|ост\.|balance|available|avail\.?|қалдық\S*|қолжетімді|залиш\S*|калдык\S*|qoldiq|balans\S*|qalıq|bakiye|kullanılabilir|մնացորդ|ნაშთი)""",
     )
 
     private val TIME_STAMP = Regex("""(?<![\d:])\d{1,2}:\d{2}(?![\d])|\d{2}\.\d{2}\.\d{2,4}""")

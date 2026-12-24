@@ -74,6 +74,8 @@ class TransactionResolver(private val tracker: BalanceTracker) {
         trackExpenses: Boolean = true,
         trackIncome: Boolean = true,
         rules: List<AmountRule> = emptyList(),
+        /** Trusted bank app: "amount + merchant" without an operation word is an operation too. */
+        bare: Boolean = false,
     ): Resolution {
         val candidates = fields.candidates()
         if (candidates.isEmpty()) return Resolution.None
@@ -105,6 +107,13 @@ class TransactionResolver(private val tracker: BalanceTracker) {
         ChargeParser.parseTransaction(fields.legacyBody(), fields.title, context)?.let { parsed ->
             if (!allowed(parsed.type)) return Resolution.None
             return Resolution.Resolved(parsed.type, parsed.amount, parsed.currency, parsed.merchant, parsed.service, viaBalance = false)
+        }
+
+        if (bare) {
+            ChargeParser.parseBare(fields)?.let { parsed ->
+                if (!allowed(parsed.type)) return Resolution.None
+                return Resolution.Resolved(parsed.type, parsed.amount, parsed.currency, parsed.merchant, parsed.service, viaBalance = false)
+            }
         }
 
         // 2. no amount: it must still be an operation

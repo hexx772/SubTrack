@@ -34,6 +34,7 @@ class SettingsRepository(context: Context) {
         val trackExpenses = booleanPreferencesKey("track_expenses")
         val trackIncome = booleanPreferencesKey("track_income")
         val spendingTracking = booleanPreferencesKey("spending_tracking")
+        val sources = stringPreferencesKey("notification_sources")
     }
 
     val settings: Flow<AppSettings> = store.data.catch { emit(emptyPreferences()) }.map { p ->
@@ -52,6 +53,11 @@ class SettingsRepository(context: Context) {
     }
 
     suspend fun current(): AppSettings = settings.first()
+
+    /** JSON of [SourceRepository]'s choices. */
+    val sourcesJson: Flow<String> = store.data.catch { emit(emptyPreferences()) }.map { it[Keys.sources].orEmpty() }
+
+    suspend fun editSourcesJson(change: (String) -> String) { store.edit { it[Keys.sources] = change(it[Keys.sources].orEmpty()) } }
 
     suspend fun setBaseCurrency(code: String) { store.edit { it[Keys.baseCurrency] = code } }
     suspend fun setThemeMode(mode: ThemeMode) { store.edit { it[Keys.themeMode] = mode.name } }

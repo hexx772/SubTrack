@@ -90,6 +90,9 @@ interface TransactionDao {
     )
     suspend fun findSimilar(type: String, currency: String, amount: Double, from: Long, to: Long): List<TransactionEntity>
 
+    @Query("SELECT * FROM transactions WHERE sourceApp = :sourceApp AND source = 'NOTIFICATION' AND timestamp >= :since")
+    suspend fun recordedFrom(sourceApp: String, since: Long): List<TransactionEntity>
+
     @Query("SELECT * FROM transactions WHERE needsAmount = 1 ORDER BY timestamp DESC, id DESC")
     fun observeNeedsAmount(): Flow<List<TransactionEntity>>
 

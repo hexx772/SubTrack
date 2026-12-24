@@ -334,6 +334,20 @@ Not used: READ_SMS (Play policy), Gmail API (restricted scope) — documented as
 
 ---
 
+# v1.1: any bank (notification sources)
+
+- `<queries>` has a MAIN/LAUNCHER intent, so every launchable app's notifications reach the listener.
+- `PaymentSources` = built-in banks / wallets / SMS (plus the default SMS app). `SourcePolicy`: a stored
+  `SourceChoice` always wins; a known bank records; an unknown app may add itself (`SourceApps.mayBeBank`,
+  deny list) only when `MessageChecks.looksLikeBankOperation` (operation + amount + card or balance).
+- Choices are JSON in the settings DataStore (`SourceRepository`); no Room schema change (still v5).
+- `ChargeParser.parseBare`: "amount + merchant" without a verb, only for trusted bank / wallet apps.
+- `DetectedInserter` + `ReportLedger`: one record per operation when bank and wallet both report it; a record
+  takes one report per source; different notification keys from one source are different operations.
+- `DiagnosticsStore`: opt-in file in `noBackupFilesDir` (20 entries, 7 days). `SampleMask` before sharing.
+
+---
+
 # v2: Spending tracking (Траты)
 
 Adds automatic tracking of every bank card **expense** (and optionally **income**) parsed from bank / wallet / SMS
